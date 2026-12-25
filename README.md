@@ -154,7 +154,7 @@ Held-out continuous background (3.4 hours), 1% threshold, seed 0. "Drone time in
 |---|---|---|---|---|
 | 1 of 1 | 18.7 | 29.8 | 51% | 87% |
 | 2 of 3 | 6.7 | 7.9 | 52% | 89% |
-| 3 of 5 (used) | 2.6 | 3.2 | 52% | 89% |
+| 3 of 5 (previous rule) | 2.6 | 3.2 | 52% | 89% |
 | 4 of 5 | 0.6 | 0.9 | 47% | 85% |
 
 IDMT-Traffic and drone-mounted-microphone speech, never used for training or thresholds, with the shipped models. **Traffic is where the new model is worse:**
@@ -193,7 +193,9 @@ Near a road, recalibrate on site (`--calibrate`) while traffic is passing.
 
 From 14 Salford flyovers at a documented 15 m/s and 10 m height, with the closest pass located by loudness, so distances are estimates (`scripts/range_curve.py _v2`, seed 0). Salford and its drone models were left out of training here.
 
-### Averaging models and seconds (`scripts/average_small.py`, not yet in the live detector)
+### Averaging models and seconds (`scripts/average_small.py`)
+
+**This is what the live detector uses:** the average of three copies of the small model (`models/drone_cnn_v2`, `_s1`, `_s2`), averaged again over the last 5 seconds, with the threshold set for 3 false alerts per hour on TAU Mobile (`scripts/install_average.py`). The false-alarm and distance results above were measured with one copy and the earlier 3-of-5 rule.
 
 **Three copies of the small model.** The number three and the pass mark (3 points) were fixed in advance. INT8, ten hidden sources:
 
@@ -204,15 +206,26 @@ From 14 Salford flyovers at a documented 15 m/s and 10 m height, with the closes
 
 **Alert rule.** Share of drone seconds in alert, at equal false alerts per hour, on 6,000 TAU Mobile clips (10 hours after warm-up) and 8 continuous drone sources, including Salford flyovers within about 100 m:
 
-| False alerts per hour | One copy, single seconds | One copy, 3 of 5 (live now) | One copy, mean of 5 | 3 copies, 3 of 5 | 3 copies, mean of 5 |
+| False alerts per hour | One copy, single seconds | One copy, 3 of 5 (previous rule) | One copy, mean of 5 | 3 copies, 3 of 5 | 3 copies, mean of 5 (live now) |
 |---|---|---|---|---|---|
 | 1 | 28% | 54% | 57% | 55% | 60% |
 | 3 | 44% | 67% | 67% | 70% | 72% |
 | 10 | 60% | 75% | 78% | 78% | 79% |
 
-Averaging 2 seconds did worse than the present 3-of-5 rule at every level. Choosing the rule on the other folds picked "mean of 5" almost every time.
+Averaging 2 seconds did worse than the previous 3-of-5 rule at every level. Choosing the rule on the other folds picked "mean of 5" almost every time.
 
-**A new microphone matters more than either.** At the live settings, one copy raises about 15 false alerts per hour on these recordings (`scripts/street_check.py`), against 3.2 on the TUT background above. One of the nine recording devices, "c", is flagged 10% of the time and the others 0.1-2.4%. Calibrate on the microphone you will use.
+**A new microphone matters more than either.** At the previous settings, one copy raises about 15 false alerts per hour on these recordings (`scripts/street_check.py`), against 3.2 on the TUT background above. One of the nine recording devices, "c", is flagged 10% of the time and the others 0.1-2.4%. Calibrate on the microphone you will use.
+
+### Training on simulated distance (not used in the live detector)
+
+Some training clips, drone and background, are made to sound far away: air absorption, a ground echo and added outdoor noise (`augment.far_away`). Pass marks were fixed in advance: Salford at 50-100 m up by 10 points, traffic false alarms not up, normal Pd@1% FA down by at most 3 points. **Neither attempt passed.**
+
+| Attempt | Salford 50-100 m, before | after | Normal Pd@1% FA, before | after | Traffic flagged, before | after |
+|---|---|---|---|---|---|---|
+| 40% distant, noise up to 10 dB louder than the clip, one copy (`scripts/far_test.py`) | 36% | 39% | 0.820 | 0.681 | 4.4% | 2.7% |
+| 30% distant, noise never louder, average of 3 (`scripts/far_tune.sh`) | 34% | 40% | 0.813 | 0.778 | 4.2% | 3.5% |
+
+The second setting was chosen from three without scoring Salford. With both models held to 1% false alarms on traffic, it caught 32% at 50-100 m against 20% (95% interval of the change: 5 to 19 points). That was a secondary measure, not the deciding one. Salford's 14 flights have now been used for two tests, so further tuning needs other recordings with known distances.
 
 ## Running the detector
 

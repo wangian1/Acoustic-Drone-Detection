@@ -191,10 +191,12 @@ def predict(model, clips, batch=256):
 
 
 def train(model, clips, y, which=(), epochs=12, lr=1e-3, batch=64, seed=0,
-          weights=None, teacher=None, alpha=0.7, temp=2.0, log=None, aug=None):
+          weights=None, teacher=None, alpha=0.7, temp=2.0, log=None, aug=None, far=None):
     """Class-weighted training; pass a `teacher` model to distil.
 
-    The teacher scores the same augmented audio the student hears.
+    The teacher scores the same augmented audio the student hears, except that
+    `far` (a function that makes clips sound distant) is applied for the student
+    only: the teacher is worse at distance, so it judges the near version.
 
     There is no early stopping and no peeking at test data: the schedule is
     fixed in advance, so the test folds stay untouched.
@@ -223,8 +225,9 @@ def train(model, clips, y, which=(), epochs=12, lr=1e-3, batch=64, seed=0,
         for k in range(len(X) // batch):
             i = order[k * batch:(k + 1) * batch]
             x = waveform_augment(half_clip(X[i].float() / 32768), Y[i], noise, which, **(aug or {}))
+            heard = x if far is None else far(x)
             with torch.autocast(DEVICE, torch.bfloat16, enabled=amp):
-                z = model(x, which)
+                z = model(heard, which)
             z = z.float()
             loss = bce(z, Y[i], reduction="none")
             if teacher is not None:

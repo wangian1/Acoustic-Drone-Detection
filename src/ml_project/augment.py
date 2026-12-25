@@ -81,3 +81,35 @@ def freq_mask(m, which=ALL, p=0.5, max_bands=12):
             a = int(torch.randint(0, m.shape[2] - w, ()))
             m[i, :, a:a + w] = 0
     return m
+
+
+def far_away(x, noise_bank, p=0.4, metres=(20, 300), snr_db=(-10, 10)):
+    """Make some clips, of either class, sound far away. Returns a new tensor.
+
+    Air absorbs high frequencies (rough fit to ISO 9613 at 20 C), the ground
+    adds a delayed echo, and outdoor noise is mixed in at up to 10 dB louder
+    than the clip. Both classes get it, so that dullness is no clue.
+    """
+    x, dev = x.clone(), x.device
+    i = _pick(len(x), p, dev)
+    if not len(i):
+        return x
+    u = lambda lo, hi: lo + (hi - lo) * torch.rand(len(i), 1, device=dev)  # noqa: E731
+    d = torch.exp(u(math.log(metres[0]), math.log(metres[1])))
+    n = noise_bank[torch.randint(len(noise_bank), (len(i),), device=dev)].float() / 32768
+    x[i] = distant(x[i], d, u(5, 50), u(0.3, 0.9), n, u(*snr_db))
+    return x
+
+
+def distant(x, d, height, echo, noise, snr, mic=1.5):
+    """x, noise: (batch, samples); the rest (batch, 1). Distances in metres."""
+    n = x.shape[1]
+    f = torch.fft.rfftfreq(2 * n, 1 / SR, device=x.device)[None]
+    k = f / 1000
+    air = 10 ** (-(0.003 * k + 0.0012 * k ** 2) * d / 20)
+    delay = (torch.hypot(d, height + mic) - torch.hypot(d, height - mic)) / 343
+    ground = 1 + echo * torch.exp(-2j * math.pi * f * delay)
+    z = torch.fft.irfft(torch.fft.rfft(x, 2 * n) * air * ground, 2 * n)[:, :n]
+    ps, pn = z.pow(2).mean(1, keepdim=True), noise.pow(2).mean(1, keepdim=True).clamp_min(1e-10)
+    z = z + noise * torch.sqrt(ps / pn / 10 ** (snr / 10))
+    return z * (0.9 / z.abs().amax(1, keepdim=True).clamp_min(0.9))      # no clipping
