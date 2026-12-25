@@ -1,0 +1,308 @@
+{
+  "cutoffs": {
+    "0.0001": {
+      "berne_skipped": 0.1130879345603272,
+      "alert": 0.5983954695611138,
+      "[0, 50)": 0.7755400952032223,
+      "[50, 100)": 0.33459357277882795,
+      "[100, 150)": 0.1797752808988764,
+      "[150, 500)": 0.0
+    },
+    "5e-05": {
+      "berne_skipped": 0.00040899795501022495,
+      "alert": 0.6901840490797546,
+      "[0, 50)": 0.8381545221530575,
+      "[50, 100)": 0.497164461247637,
+      "[100, 150)": 0.3089887640449438,
+      "[150, 500)": 0.0
+    },
+    "3e-05": {
+      "berne_skipped": 0.0,
+      "alert": 0.6901840490797546,
+      "[0, 50)": 0.8381545221530575,
+      "[50, 100)": 0.497164461247637,
+      "[100, 150)": 0.3089887640449438,
+      "[150, 500)": 0.0
+    },
+    "1e-05": {
+      "berne_skipped": 0.0,
+      "alert": 0.6901840490797546,
+      "[0, 50)": 0.8381545221530575,
+      "[50, 100)": 0.497164461247637,
+      "[100, 150)": 0.3089887640449438,
+      "[150, 500)": 0.0
+    },
+    "old -20": {
+      "alert": 0.5983954695611138,
+      "[0, 50)": 0.7755400952032223,
+      "[50, 100)": 0.33459357277882795,
+      "[100, 150)": 0.1797752808988764,
+      "[150, 500)": 0.0
+    },
+    "left out": {
+      "alert": 0.6427560169891459,
+      "[0, 50)": 0.8092273892347126,
+      "[50, 100)": 0.4168241965973535,
+      "[100, 150)": 0.2050561797752809,
+      "[150, 500)": 0.0
+    },
+    "background": {
+      "alert": 0.6262387918829636,
+      "[0, 50)": 0.7989747345294764,
+      "[50, 100)": 0.3790170132325142,
+      "[100, 150)": 0.199438202247191,
+      "[150, 500)": 0.0
+    }
+  },
+  "levels": {
+    "None dBFS, 16 kHz": {
+      "alerts_per_hour": 3.4,
+      "time_in_alert": 0.0020555555555555557,
+      "median_logit": -6.244819800059,
+      "skipped": 0.0,
+      "old -20": 3.4,
+      "left out": 3.4,
+      "background": 3.4
+    },
+    "-70 dBFS, 16 kHz": {
+      "alerts_per_hour": 3.4,
+      "time_in_alert": 0.002611111111111111,
+      "median_logit": -4.7435688972473145,
+      "skipped": 0.0024,
+      "old -20": 3.4,
+      "left out": 3.4,
+      "background": 3.4
+    },
+    "-75 dBFS, 16 kHz": {
+      "alerts_per_hour": 4.6,
+      "time_in_alert": 0.003611111111111111,
+      "median_logit": -4.509974479675293,
+      "skipped": 0.028033333333333334,
+      "old -20": 4.0,
+      "left out": 4.0,
+      "background": 4.0
+    },
+    "-78 dBFS, 16 kHz": {
+      "alerts_per_hour": 4.2,
+      "time_in_alert": 0.0034444444444444444,
+      "median_logit": -4.509512742360433,
+      "skipped": 0.13953333333333334,
+      "old -20": 2.0,
+      "left out": 3.6,
+      "background": 2.2
+    },
+    "-79 dBFS, 16 kHz": {
+      "alerts_per_hour": 5.0,
+      "time_in_alert": 0.0035,
+      "median_logit": -4.544708013534546,
+      "skipped": 0.26193333333333335,
+      "old -20": 1.6,
+      "left out": 4.4,
+      "background": 2.0
+    },
+    "-80 dBFS, 16 kHz": {
+      "alerts_per_hour": 5.2,
+      "time_in_alert": 0.003777777777777778,
+      "median_logit": -4.581268707911173,
+      "skipped": 0.5532666666666667,
+      "old -20": 0.8,
+      "left out": 3.6,
+      "background": 1.8
+    },
+    "-81 dBFS, 16 kHz": {
+      "alerts_per_hour": 7.6,
+      "time_in_alert": 0.005055555555555555,
+      "median_logit": -4.6067133744557704,
+      "skipped": 0.8363666666666667,
+      "old -20": 0.0,
+      "left out": 2.2,
+      "background": 0.2
+    },
+    "-82 dBFS, 16 kHz": {
+      "alerts_per_hour": 10.4,
+      "time_in_alert": 0.006222222222222222,
+      "median_logit": -4.663563330968221,
+      "skipped": 0.9310333333333334,
+      "old -20": 0.0,
+      "left out": 0.6,
+      "background": 0.0
+    },
+    "-84 dBFS, 16 kHz": {
+      "alerts_per_hour": 21.6,
+      "time_in_alert": 0.015666666666666666,
+      "median_logit": -4.725460211435954,
+      "skipped": 0.9861,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-86 dBFS, 16 kHz": {
+      "alerts_per_hour": 49.0,
+      "time_in_alert": 0.04088888888888889,
+      "median_logit": -4.73072350025177,
+      "skipped": 0.9976333333333334,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-88 dBFS, 16 kHz": {
+      "alerts_per_hour": 103.0,
+      "time_in_alert": 0.09733333333333333,
+      "median_logit": -4.614152153333028,
+      "skipped": 0.9998666666666667,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-90 dBFS, 16 kHz": {
+      "alerts_per_hour": 183.8,
+      "time_in_alert": 0.2015,
+      "median_logit": -4.324968020121257,
+      "skipped": 1.0,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-95 dBFS, 16 kHz": {
+      "alerts_per_hour": 337.2,
+      "time_in_alert": 0.4093888888888889,
+      "median_logit": -1.4432354370752971,
+      "skipped": 1.0,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-100 dBFS, 16 kHz": {
+      "alerts_per_hour": 121.6,
+      "time_in_alert": 0.10188888888888889,
+      "median_logit": -5.95304807027181,
+      "skipped": 1.0,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-70 dBFS, 48 kHz": {
+      "alerts_per_hour": 3.6,
+      "time_in_alert": 0.002611111111111111,
+      "median_logit": -5.194943189620972,
+      "skipped": 0.0024,
+      "old -20": 3.6,
+      "left out": 3.6,
+      "background": 3.6
+    },
+    "-75 dBFS, 48 kHz": {
+      "alerts_per_hour": 4.6,
+      "time_in_alert": 0.003944444444444445,
+      "median_logit": -4.553763469060263,
+      "skipped": 0.028066666666666667,
+      "old -20": 4.0,
+      "left out": 4.0,
+      "background": 4.0
+    },
+    "-78 dBFS, 48 kHz": {
+      "alerts_per_hour": 6.0,
+      "time_in_alert": 0.005,
+      "median_logit": -4.313513358434041,
+      "skipped": 0.14036666666666667,
+      "old -20": 3.4,
+      "left out": 5.2,
+      "background": 3.4
+    },
+    "-79 dBFS, 48 kHz": {
+      "alerts_per_hour": 8.6,
+      "time_in_alert": 0.0057777777777777775,
+      "median_logit": -4.26239558060964,
+      "skipped": 0.2637333333333333,
+      "old -20": 3.0,
+      "left out": 6.6,
+      "background": 3.2
+    },
+    "-80 dBFS, 48 kHz": {
+      "alerts_per_hour": 10.4,
+      "time_in_alert": 0.006555555555555556,
+      "median_logit": -4.241654594739278,
+      "skipped": 0.5588,
+      "old -20": 1.2,
+      "left out": 5.6,
+      "background": 1.8
+    },
+    "-81 dBFS, 48 kHz": {
+      "alerts_per_hour": 11.8,
+      "time_in_alert": 0.008611111111111111,
+      "median_logit": -4.213685154914856,
+      "skipped": 0.8379333333333333,
+      "old -20": 0.0,
+      "left out": 2.0,
+      "background": 0.2
+    },
+    "-82 dBFS, 48 kHz": {
+      "alerts_per_hour": 16.2,
+      "time_in_alert": 0.012,
+      "median_logit": -4.2095688581466675,
+      "skipped": 0.9317666666666666,
+      "old -20": 0.0,
+      "left out": 0.4,
+      "background": 0.0
+    },
+    "-84 dBFS, 48 kHz": {
+      "alerts_per_hour": 35.8,
+      "time_in_alert": 0.027,
+      "median_logit": -4.217459519704183,
+      "skipped": 0.9862333333333333,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-86 dBFS, 48 kHz": {
+      "alerts_per_hour": 69.2,
+      "time_in_alert": 0.06038888888888889,
+      "median_logit": -4.192243417104086,
+      "skipped": 0.9976666666666667,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-88 dBFS, 48 kHz": {
+      "alerts_per_hour": 130.4,
+      "time_in_alert": 0.13527777777777777,
+      "median_logit": -4.042667984962463,
+      "skipped": 0.9998666666666667,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-90 dBFS, 48 kHz": {
+      "alerts_per_hour": 214.2,
+      "time_in_alert": 0.25755555555555554,
+      "median_logit": -3.6452901760737104,
+      "skipped": 1.0,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-95 dBFS, 48 kHz": {
+      "alerts_per_hour": 370.0,
+      "time_in_alert": 0.47144444444444444,
+      "median_logit": 0.6118831435839336,
+      "skipped": 1.0,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    },
+    "-100 dBFS, 48 kHz": {
+      "alerts_per_hour": 173.6,
+      "time_in_alert": 0.16422222222222221,
+      "median_logit": -5.710500876108806,
+      "skipped": 1.0,
+      "old -20": 0.0,
+      "left out": 0.0,
+      "background": 0.0
+    }
+  },
+  "rounding_noise": {
+    "0.2": 3.0031936168670654,
+    "0.3": -7.135869820912679,
+    "0.5": -7.568673610687256,
+    "1.0": -7.575540542602539
+  }
+}

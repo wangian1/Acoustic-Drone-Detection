@@ -25,6 +25,11 @@ from .metrics import calibrate_threshold
 SR = 16000
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "detector.json"
+# Seconds with less sound than this (-80 dBFS) are not scored: below it, 16-bit
+# rounding distorts plain background into false alerts. They count as ordinary
+# background (its median score), so one quiet second does not block an alert.
+# Both numbers are measured in scripts/quiet_check.py.
+QUIET, QUIET_LOGIT = 1e-4, -6.2
 
 
 class Detector:
@@ -64,9 +69,9 @@ class Detector:
         if self.filled < SR:
             return None
         t0, x = time.perf_counter(), self.last_second()
-        # Digital silence has no content; amplifying it would score rounding noise.
-        z = self.score(x) if x.std() > 1e-4 else -20.0
-        fired = z >= self.threshold
+        quiet = x.std() <= QUIET
+        z = QUIET_LOGIT if quiet else self.score(x)
+        fired = not quiet and z >= self.threshold
         self.recent.append(z if self.average else fired)
         mean = float(np.mean(self.recent)) if self.average and len(self.recent) == self.average else None
         alert = mean is not None and mean >= self.threshold if self.average else sum(self.recent) >= self.k

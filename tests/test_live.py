@@ -69,3 +69,14 @@ def test_calibration_never_lowers_the_shipped_threshold(tmp_path, monkeypatch):
         monkeypatch.setattr("sys.argv", ["live", "--file", str(tmp_path / "x.wav"), "--calibrate", "--config", str(cfg)])
         live.main()
         assert abs(json.loads(cfg.read_text())["threshold_logit"] - want) < 1e-6
+
+
+def test_one_quiet_second_does_not_block_an_alert():
+    d = Detector(dict(threshold_logit=2.0, average_seconds=5), score=lambda x: 9.0)
+    loud, quiet = np.random.default_rng(0).normal(size=16000) * 0.1, np.zeros(16000)
+    got = []
+    for x in [loud] * 4 + [quiet] + [quiet] * 4:
+        d.push(x)
+        got.append(d.check()["alert"])
+    # Mean with one quiet second: (4 * 9 - 6.2) / 5 = 5.96. Silence alone never alerts.
+    assert got[:4] == [False] * 4 and got[4] and not got[-1]
