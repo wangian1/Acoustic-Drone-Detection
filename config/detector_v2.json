@@ -1,0 +1,10 @@
+{
+  "model_dir": "models/drone_cnn_v2",
+  "model": "model_int8.onnx",
+  "hop_seconds": 1.0,
+  "k": 3,
+  "n": 5,
+  "target_fa": 0.01,
+  "threshold_logit": -0.47453722357749933,
+  "calibrated_on": "3258 reserved background clips, 2026-12-24"
+}

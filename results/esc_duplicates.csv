@@ -1,0 +1,10 @@
+a,b,cat_a,cat_b,src_a,src_b,peak,corr
+3-151080-A-20.wav,5-151085-A-20.wav,crying_baby,crying_baby,151080,151085,223.5,0.505
+3-119120-B-48.wav,4-119647-B-48.wav,fireworks,fireworks,119120,119647,142.0,0.548
+1-68670-A-34.wav,1-68734-A-34.wav,can_opening,can_opening,68670,68734,281.4,0.651
+5-212054-A-36.wav,5-212059-A-36.wav,vacuum_cleaner,vacuum_cleaner,212054,212059,287.1,0.712
+2-110011-A-5.wav,5-256452-A-5.wav,cat,cat,110011,256452,152.6,0.868
+3-177082-A-22.wav,3-177083-A-22.wav,clapping,clapping,177082,177083,130.9,0.877
+1-23222-A-19.wav,1-24524-C-19.wav,thunderstorm,thunderstorm,23222,24524,369.6,0.962
+1-14262-A-37.wav,4-198841-A-37.wav,clock_alarm,clock_alarm,14262,198841,406.4,0.963
+2-28314-A-12.wav,2-30322-A-12.wav,crackling_fire,crackling_fire,28314,30322,462.3,0.97

@@ -1,0 +1,19 @@
+{
+  "tut": {
+    "old": {
+      "alerts": 11,
+      "hours": 3.154999999999991,
+      "per_hour": 3.486529318542007
+    },
+    "new": {
+      "alerts": 0,
+      "hours": 3.154999999999991,
+      "per_hour": 0.0
+    }
+  },
+  "final": {
+    "threshold": 2.343374848377688,
+    "share_of_time_in_alert": 0.001888888888888889,
+    "alerts_per_hour": 3.0
+  }
+}

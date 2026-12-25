@@ -1,0 +1,20 @@
+{
+  "model_dirs": [
+    "models/drone_cnn_v2",
+    "models/drone_cnn_v2_s1",
+    "models/drone_cnn_v2_s2"
+  ],
+  "model": "model_int8.onnx",
+  "hop_seconds": 1.0,
+  "average_seconds": 5,
+  "target_fa": 0.00189,
+  "threshold_logit": 2.343374848377688,
+  "threshold_for_alerts_per_hour": {
+    "1": 3.6265,
+    "3": 2.3434,
+    "5": 1.4692,
+    "10": 0.0892,
+    "15": -0.6501
+  },
+  "calibrated_on": "6000 TAU Mobile clips, 3 false alerts per hour, 2026-12-24"
+}

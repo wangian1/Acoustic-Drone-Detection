@@ -1,0 +1,702 @@
+{
+  "by_type": [
+    {
+      "source": "dad_misc",
+      "category": "exercise_bike",
+      "windows": 61,
+      "recordings": 1,
+      "rate": 0.22950819672131148
+    },
+    {
+      "source": "esc50",
+      "category": "insects",
+      "windows": 167,
+      "recordings": 22,
+      "rate": 0.2155688622754491
+    },
+    {
+      "source": "esc50",
+      "category": "washing_machine",
+      "windows": 179,
+      "recordings": 22,
+      "rate": 0.1005586592178771
+    },
+    {
+      "source": "esc50",
+      "category": "engine",
+      "windows": 153,
+      "recordings": 27,
+      "rate": 0.0915032679738562
+    },
+    {
+      "source": "esc50",
+      "category": "chainsaw",
+      "windows": 175,
+      "recordings": 19,
+      "rate": 0.09142857142857143
+    },
+    {
+      "source": "esc50",
+      "category": "crackling_fire",
+      "windows": 169,
+      "recordings": 26,
+      "rate": 0.08284023668639054
+    },
+    {
+      "source": "esc50",
+      "category": "vacuum_cleaner",
+      "windows": 180,
+      "recordings": 26,
+      "rate": 0.07777777777777778
+    },
+    {
+      "source": "tut",
+      "category": "library",
+      "windows": 308,
+      "recordings": 7,
+      "rate": 0.06493506493506493
+    },
+    {
+      "source": "esc50",
+      "category": "car_horn",
+      "windows": 128,
+      "recordings": 30,
+      "rate": 0.0390625
+    },
+    {
+      "source": "esc50",
+      "category": "snoring",
+      "windows": 143,
+      "recordings": 24,
+      "rate": 0.03496503496503497
+    },
+    {
+      "source": "esc50",
+      "category": "crickets",
+      "windows": 180,
+      "recordings": 34,
+      "rate": 0.027777777777777776
+    },
+    {
+      "source": "esc50",
+      "category": "can_opening",
+      "windows": 109,
+      "recordings": 29,
+      "rate": 0.027522935779816515
+    },
+    {
+      "source": "esc50",
+      "category": "chirping_birds",
+      "windows": 160,
+      "recordings": 25,
+      "rate": 0.025
+    },
+    {
+      "source": "esc50",
+      "category": "crow",
+      "windows": 136,
+      "recordings": 21,
+      "rate": 0.022058823529411766
+    },
+    {
+      "source": "esc50",
+      "category": "train",
+      "windows": 140,
+      "recordings": 19,
+      "rate": 0.02142857142857143
+    },
+    {
+      "source": "tut",
+      "category": "home",
+      "windows": 432,
+      "recordings": 5,
+      "rate": 0.020833333333333332
+    },
+    {
+      "source": "esc50",
+      "category": "helicopter",
+      "windows": 170,
+      "recordings": 13,
+      "rate": 0.01764705882352941
+    },
+    {
+      "source": "tut",
+      "category": "bus",
+      "windows": 300,
+      "recordings": 5,
+      "rate": 0.016666666666666666
+    },
+    {
+      "source": "tut",
+      "category": "tram",
+      "windows": 432,
+      "recordings": 7,
+      "rate": 0.016203703703703703
+    },
+    {
+      "source": "tut",
+      "category": "city_center",
+      "windows": 144,
+      "recordings": 2,
+      "rate": 0.013888888888888888
+    },
+    {
+      "source": "esc50",
+      "category": "laughing",
+      "windows": 155,
+      "recordings": 30,
+      "rate": 0.012903225806451613
+    },
+    {
+      "source": "esc50",
+      "category": "toilet_flush",
+      "windows": 169,
+      "recordings": 34,
+      "rate": 0.011834319526627219
+    },
+    {
+      "source": "tut",
+      "category": "office",
+      "windows": 409,
+      "recordings": 6,
+      "rate": 0.009779951100244499
+    },
+    {
+      "source": "esc50",
+      "category": "mouse_click",
+      "windows": 124,
+      "recordings": 27,
+      "rate": 0.008064516129032258
+    },
+    {
+      "source": "esc50",
+      "category": "wind",
+      "windows": 140,
+      "recordings": 19,
+      "rate": 0.007142857142857143
+    },
+    {
+      "source": "tut",
+      "category": "residential_area",
+      "windows": 288,
+      "recordings": 6,
+      "rate": 0.006944444444444444
+    },
+    {
+      "source": "esc50",
+      "category": "dog",
+      "windows": 149,
+      "recordings": 33,
+      "rate": 0.006711409395973154
+    },
+    {
+      "source": "esc50",
+      "category": "cat",
+      "windows": 150,
+      "recordings": 20,
+      "rate": 0.006666666666666667
+    },
+    {
+      "source": "esc50",
+      "category": "clock_tick",
+      "windows": 155,
+      "recordings": 31,
+      "rate": 0.0064516129032258064
+    },
+    {
+      "source": "esc50",
+      "category": "thunderstorm",
+      "windows": 155,
+      "recordings": 17,
+      "rate": 0.0064516129032258064
+    },
+    {
+      "source": "esc50",
+      "category": "airplane",
+      "windows": 165,
+      "recordings": 25,
+      "rate": 0.006060606060606061
+    },
+    {
+      "source": "esc50",
+      "category": "sea_waves",
+      "windows": 185,
+      "recordings": 24,
+      "rate": 0.005405405405405406
+    },
+    {
+      "source": "tut",
+      "category": "metro_station",
+      "windows": 372,
+      "recordings": 6,
+      "rate": 0.005376344086021506
+    },
+    {
+      "source": "tut",
+      "category": "car",
+      "windows": 376,
+      "recordings": 6,
+      "rate": 0.005319148936170213
+    },
+    {
+      "source": "agh_off",
+      "category": "white noise, drone mic",
+      "windows": 203,
+      "recordings": 1,
+      "rate": 0.0049261083743842365
+    },
+    {
+      "source": "tut",
+      "category": "train",
+      "windows": 368,
+      "recordings": 6,
+      "rate": 0.002717391304347826
+    },
+    {
+      "source": "tut",
+      "category": "cafe/restaurant",
+      "windows": 432,
+      "recordings": 6,
+      "rate": 0.0023148148148148147
+    },
+    {
+      "source": "dad_misc",
+      "category": "doing_the_dishes",
+      "windows": 95,
+      "recordings": 1,
+      "rate": 0.0
+    },
+    {
+      "source": "dad_misc",
+      "category": "running_tap",
+      "windows": 61,
+      "recordings": 1,
+      "rate": 0.0
+    },
+    {
+      "source": "dad_misc",
+      "category": "pink_noise",
+      "windows": 60,
+      "recordings": 1,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "keyboard_typing",
+      "windows": 153,
+      "recordings": 29,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "hen",
+      "windows": 185,
+      "recordings": 27,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "frog",
+      "windows": 200,
+      "recordings": 21,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "drinking_sipping",
+      "windows": 134,
+      "recordings": 25,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "fireworks",
+      "windows": 129,
+      "recordings": 12,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "footsteps",
+      "windows": 156,
+      "recordings": 25,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "crying_baby",
+      "windows": 183,
+      "recordings": 14,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "door_wood_creaks",
+      "windows": 143,
+      "recordings": 22,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "door_wood_knock",
+      "windows": 105,
+      "recordings": 27,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "breathing",
+      "windows": 130,
+      "recordings": 26,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "coughing",
+      "windows": 102,
+      "recordings": 29,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "clock_alarm",
+      "windows": 162,
+      "recordings": 29,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "clapping",
+      "windows": 170,
+      "recordings": 28,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "cow",
+      "windows": 148,
+      "recordings": 23,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "church_bells",
+      "windows": 150,
+      "recordings": 27,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "brushing_teeth",
+      "windows": 164,
+      "recordings": 25,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "glass_breaking",
+      "windows": 84,
+      "recordings": 31,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "hand_saw",
+      "windows": 141,
+      "recordings": 18,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "rain",
+      "windows": 140,
+      "recordings": 28,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "rooster",
+      "windows": 113,
+      "recordings": 26,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "sheep",
+      "windows": 158,
+      "recordings": 16,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "siren",
+      "windows": 165,
+      "recordings": 23,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "water_drops",
+      "windows": 138,
+      "recordings": 25,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "sneezing",
+      "windows": 103,
+      "recordings": 33,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "pouring_water",
+      "windows": 162,
+      "recordings": 26,
+      "rate": 0.0
+    },
+    {
+      "source": "esc50",
+      "category": "pig",
+      "windows": 170,
+      "recordings": 19,
+      "rate": 0.0
+    },
+    {
+      "source": "tut",
+      "category": "grocery_store",
+      "windows": 216,
+      "recordings": 3,
+      "rate": 0.0
+    },
+    {
+      "source": "tut",
+      "category": "forest_path",
+      "windows": 296,
+      "recordings": 5,
+      "rate": 0.0
+    },
+    {
+      "source": "tut",
+      "category": "beach",
+      "windows": 240,
+      "recordings": 6,
+      "rate": 0.0
+    },
+    {
+      "source": "tut",
+      "category": "park",
+      "windows": 288,
+      "recordings": 6,
+      "rate": 0.0
+    }
+  ],
+  "streaming": [
+    {
+      "target": "1%",
+      "k": 1,
+      "n": 1,
+      "hours": 3.4194444444444443,
+      "alerts": 102,
+      "alerts_per_hour": 29.82940698619009,
+      "time_in_alert": 0.010641754670999188,
+      "pd_mean": 0.8698660800511792,
+      "pd": {
+        "idea": 0.9714285714285714,
+        "nss": 0.99375,
+        "agh": 0.783625730994152,
+        "kul": 0.9714285714285714,
+        "kumamoto": 0.8837209302325582,
+        "leads": 0.9636363636363636,
+        "cooee": 0.5214723926380368
+      }
+    },
+    {
+      "target": "1%",
+      "k": 2,
+      "n": 3,
+      "hours": 3.4194444444444443,
+      "alerts": 27,
+      "alerts_per_hour": 7.896019496344436,
+      "time_in_alert": 0.005117790414297319,
+      "pd_mean": 0.8852617536152886,
+      "pd": {
+        "idea": 0.9931972789115646,
+        "nss": 1.0,
+        "agh": 0.782608695652174,
+        "kul": 1.0,
+        "kumamoto": 0.9166666666666666,
+        "leads": 0.9886363636363636,
+        "cooee": 0.5157232704402516
+      }
+    },
+    {
+      "target": "1%",
+      "k": 3,
+      "n": 5,
+      "hours": 3.4194444444444443,
+      "alerts": 11,
+      "alerts_per_hour": 3.2168968318440294,
+      "time_in_alert": 0.0026807473598700242,
+      "pd_mean": 0.8927876574215432,
+      "pd": {
+        "idea": 1.0,
+        "nss": 1.0,
+        "agh": 0.7814569536423841,
+        "kul": 1.0,
+        "kumamoto": 0.9390243902439024,
+        "leads": 1.0,
+        "cooee": 0.5290322580645161
+      }
+    },
+    {
+      "target": "1%",
+      "k": 4,
+      "n": 5,
+      "hours": 3.4194444444444443,
+      "alerts": 3,
+      "alerts_per_hour": 0.8773354995938262,
+      "time_in_alert": 0.0008935824532900081,
+      "pd_mean": 0.8478250619342729,
+      "pd": {
+        "idea": 0.9859484777517564,
+        "nss": 1.0,
+        "agh": 0.7814569536423841,
+        "kul": 1.0,
+        "kumamoto": 0.8902439024390244,
+        "leads": 0.9545454545454546,
+        "cooee": 0.3225806451612903
+      }
+    },
+    {
+      "target": "5%",
+      "k": 1,
+      "n": 1,
+      "hours": 3.4194444444444443,
+      "alerts": 442,
+      "alerts_per_hour": 129.26076360682373,
+      "time_in_alert": 0.06003249390739236,
+      "pd_mean": 0.9273059803054201,
+      "pd": {
+        "idea": 0.9934065934065934,
+        "nss": 0.99375,
+        "agh": 0.783625730994152,
+        "kul": 1.0,
+        "kumamoto": 0.9534883720930233,
+        "leads": 1.0,
+        "cooee": 0.7668711656441718
+      }
+    },
+    {
+      "target": "5%",
+      "k": 2,
+      "n": 3,
+      "hours": 3.4194444444444443,
+      "alerts": 160,
+      "alerts_per_hour": 46.791226645004066,
+      "time_in_alert": 0.04248578391551584,
+      "pd_mean": 0.9346707314512975,
+      "pd": {
+        "idea": 0.9977324263038548,
+        "nss": 1.0,
+        "agh": 0.782608695652174,
+        "kul": 1.0,
+        "kumamoto": 0.9761904761904762,
+        "leads": 1.0,
+        "cooee": 0.7861635220125787
+      }
+    },
+    {
+      "target": "5%",
+      "k": 3,
+      "n": 5,
+      "hours": 3.4194444444444443,
+      "alerts": 99,
+      "alerts_per_hour": 28.952071486596264,
+      "time_in_alert": 0.03444354183590577,
+      "pd_mean": 0.9366226579835304,
+      "pd": {
+        "idea": 1.0,
+        "nss": 1.0,
+        "agh": 0.7814569536423841,
+        "kul": 1.0,
+        "kumamoto": 0.9878048780487805,
+        "leads": 1.0,
+        "cooee": 0.7870967741935484
+      }
+    },
+    {
+      "target": "5%",
+      "k": 4,
+      "n": 5,
+      "hours": 3.4194444444444443,
+      "alerts": 47,
+      "alerts_per_hour": 13.744922826969944,
+      "time_in_alert": 0.01421608448415922,
+      "pd_mean": 0.9078178270521767,
+      "pd": {
+        "idea": 0.9976580796252927,
+        "nss": 1.0,
+        "agh": 0.7814569536423841,
+        "kul": 1.0,
+        "kumamoto": 0.975609756097561,
+        "leads": 1.0,
+        "cooee": 0.6
+      }
+    }
+  ],
+  "external": {
+    "empty road": {
+      "windows": 16288,
+      "rate": 0.047089882121807466
+    },
+    "site: Fraunhofer-IDMT": {
+      "windows": 4826,
+      "rate": 0.08454206382096975
+    },
+    "mic: ME": {
+      "windows": 17436,
+      "rate": 0.0511585225969259
+    },
+    "all traffic": {
+      "windows": 35012,
+      "rate": 0.04441334399634411
+    },
+    "car": {
+      "windows": 15608,
+      "rate": 0.02716555612506407
+    },
+    "mic: SE": {
+      "windows": 17576,
+      "rate": 0.03772189349112426
+    },
+    "truck": {
+      "windows": 2044,
+      "rate": 0.05136986301369863
+    },
+    "motorcycle": {
+      "windows": 860,
+      "rate": 0.23604651162790696
+    },
+    "site: Schleusinger-Allee": {
+      "windows": 11056,
+      "rate": 0.022250361794500722
+    },
+    "bus": {
+      "windows": 212,
+      "rate": 0.2641509433962264
+    },
+    "site: Langewiesener-Strasse": {
+      "windows": 18290,
+      "rate": 0.03865500273373428
+    },
+    "site: Hohenwarte": {
+      "windows": 840,
+      "rate": 0.23095238095238096
+    },
+    "speech on drone mic, motors off": {
+      "windows": 295,
+      "rate": 0.0
+    }
+  }
+}

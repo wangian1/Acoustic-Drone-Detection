@@ -1,0 +1,50 @@
+[project]
+name = "ml-project"
+version = "0.1.0"
+description = "Acoustic drone detection"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchaudio",
+    "numpy",
+    "librosa",
+    "ipykernel",
+    "scipy>=1.18.1",
+    "matplotlib>=3.11.2",
+    "scikit-learn>=1.10.0",
+    "soundfile>=0.14.0",
+    "transformers>=5.27.1",
+    "onnx>=1.24.0",
+    "onnxruntime>=1.32.0",
+    "sounddevice>=0.5.6",
+    "pandas>=3.1.2",
+    "pyarrow>=27.0.0",
+    "huggingface-hub>=2.8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.16,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ml_project"
+
+# Windows gets the CUDA build of PyTorch (RTX 5070 needs CUDA 12.8+).
+# macOS gets the normal PyPI build, which includes Apple GPU (MPS) support.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'win32'" }]
+torchaudio = [{ index = "pytorch-cu128", marker = "sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
