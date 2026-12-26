@@ -298,6 +298,30 @@ DDL also helped choose this rule. An alert stays on for about 17 seconds after a
 
 Model, threshold and alert rule are in `config/detector.json`. The live detector has been checked on recordings only, not yet with a real microphone.
 
+### Direction of the drone (needs several microphones)
+
+With 3 or more microphones on one device, the live program also shows where the drone is during an alert. It lines up the sound waves of all microphones and picks the direction where they agree best (`src/ml_project/direction.py`). At 15 cm spacing the time differences are under half a millisecond, so they come from the sound itself, not from the once-a-second detections.
+
+```bash
+uv run python -m ml_project.live --mic --array config/array_example.json
+```
+
+Put your own microphone positions in that file. Angles are degrees clockwise from the array's forward direction, or from north if `heading` is set. Separate USB microphones do not work, because their clocks drift apart.
+
+Tested on the Berne flights against GPS (`scripts/direction_test.py`), with 4 microphones about 15 cm apart. Settings come from 3 flights, results from the 5 others, for seconds in alert:
+
+| Horizontal distance | Median error | Within 15° | Within 30° | Seconds |
+|---|---|---|---|---|
+| 10-25 m | 5° | 80% | 98% | 608 |
+| 25-50 m | 5° | 96% | 99.7% | 877 |
+| 50-100 m | 3° | 91% | 94% | 587 |
+| 100-150 m | 6° | 58% | 63% | 161 |
+
+All 8 microphones did no better overall (88% within 15° for both).
+
+- **Corrections to the dataset:** the array was turned about 150° from the stated north, and channels 6 and 7 are swapped against the published positions. Both were worked out on the 3 setup flights, but the swap was found after a first run, so the 5 test flights were scored twice.
+- **Limits:** it gives a direction, not a distance or position, and points at the loudest sound around, drone or not. The height angle has not been checked and is not shown. The example's flat square and other sizes have been tested only on simulated sound or not at all.
+
 ## Rerunning everything
 
 ```bash
@@ -355,7 +379,7 @@ This is an **educational, non-commercial** project. Do not use the data, or mode
 | [TUT Acoustic Scenes 2017](https://doi.org/10.5281/zenodo.1040168), Mesaros et al. | background | Non-commercial |
 | [DDL](https://zenodo.org/records/6459183) | extra drones, experiments only | CC BY 4.0 |
 | [Western Sydney UAV localization set](https://research-data.westernsydney.edu.au/published/1f8cceb0801b11f189a547c836cf5bee/), Rodríguez et al. 2026 | drone + field background with GPS | CC BY-SA 4.0 |
-| [Berne flights](https://zenodo.org/records/17525811), Fraunhofer IDMT 2025 | distance test only | CC BY 4.0 |
+| [Berne flights](https://zenodo.org/records/17525811), Fraunhofer IDMT 2025 | distance and direction tests only | CC BY 4.0 |
 | [IDMT-Traffic](https://doi.org/10.5281/zenodo.7551553) | background | CC BY-NC-ND 4.0 |
 | [UAV and speech signals](https://zenodo.org/records/15190811), Mięsikowska 2023 | extra drones (speech clips not used) | CC BY 4.0 |
 | [16-channel small-drone dataset](https://zenodo.org/records/23613504), Wang et al. 2026 | extra drone + background | CC BY 4.0 |

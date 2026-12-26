@@ -1,0 +1,265 @@
+{
+ "dev flights": [
+  "Phantom4-static-flight 11-42",
+  "Phantom4-linear flight-01 12-38",
+  "Mavic static flights 02 15-48"
+ ],
+ "choice": {
+  "8 microphones": {
+   "dev within 15 degrees": 0.9685425685425685,
+   "band": [
+    500,
+    6000
+   ],
+   "seconds": 1,
+   "turn": 151.0
+  },
+  "4 microphones": {
+   "dev within 15 degrees": 0.9518398268398268,
+   "band": [
+    200,
+    7500
+   ],
+   "seconds": 1,
+   "turn": 151.0
+  }
+ },
+ "test": {
+  "8 microphones": {
+   "all": {
+    "seconds": 3436,
+    "median error": 3.952889345197434,
+    "within 15 degrees": 0.8166472642607684,
+    "within 30 degrees": 0.8777648428405123
+   },
+   "in alert": {
+    "seconds": 2235,
+    "median error": 3.73159597229332,
+    "within 15 degrees": 0.876062639821029,
+    "within 30 degrees": 0.9387024608501119
+   },
+   "not in alert": {
+    "seconds": 1201,
+    "median error": 4.6592817388599315,
+    "within 15 degrees": 0.7060782681099084,
+    "within 30 degrees": 0.7643630308076603
+   },
+   "10-25 m": {
+    "seconds": 841,
+    "median error": 5.68688704714603,
+    "within 15 degrees": 0.7919143876337693,
+    "within 30 degrees": 0.9892984542211652
+   },
+   "25-50 m": {
+    "seconds": 1071,
+    "median error": 4.2439820219138085,
+    "within 15 degrees": 0.9775910364145658,
+    "within 30 degrees": 0.992530345471522
+   },
+   "50-100 m": {
+    "seconds": 1003,
+    "median error": 2.188460760538476,
+    "within 15 degrees": 0.8743768693918246,
+    "within 30 degrees": 0.8903290129611167
+   },
+   "100-150 m": {
+    "seconds": 416,
+    "median error": 28.113507131229028,
+    "within 15 degrees": 0.4735576923076923,
+    "within 30 degrees": 0.5024038461538461
+   },
+   "150-500 m": {
+    "seconds": 105,
+    "median error": 89.861442414409,
+    "within 15 degrees": 0.18095238095238095,
+    "within 30 degrees": 0.18095238095238095
+   },
+   "10-25 m, in alert": {
+    "seconds": 608,
+    "median error": 5.466480246622169,
+    "within 15 degrees": 0.805921052631579,
+    "within 30 degrees": 0.9851973684210527
+   },
+   "25-50 m, in alert": {
+    "seconds": 877,
+    "median error": 4.281295022552399,
+    "within 15 degrees": 0.9771949828962372,
+    "within 30 degrees": 0.9931584948688712
+   },
+   "50-100 m, in alert": {
+    "seconds": 587,
+    "median error": 2.246486185462686,
+    "within 15 degrees": 0.9028960817717206,
+    "within 30 degrees": 0.9216354344122658
+   },
+   "100-150 m, in alert": {
+    "seconds": 161,
+    "median error": 10.29818408684605,
+    "within 15 degrees": 0.5031055900621118,
+    "within 30 degrees": 0.5403726708074534
+   },
+   "150-500 m, in alert": {
+    "seconds": 2
+   },
+   "Align random flights 16-37": {
+    "seconds": 478,
+    "median error": 2.312119911712273,
+    "within 15 degrees": 0.9832635983263598,
+    "within 30 degrees": 0.9874476987447699,
+    "signed median": 0.5871469428875571
+   },
+   "Mavic static flights 01 14-36": {
+    "seconds": 693,
+    "median error": 10.948862216201434,
+    "within 15 degrees": 0.8354978354978355,
+    "within 30 degrees": 0.9855699855699855,
+    "signed median": 9.796263094360626
+   },
+   "Phantom4-linear flight-02 12-47": {
+    "seconds": 1350,
+    "median error": 2.5824409269448267,
+    "within 15 degrees": 0.7192592592592593,
+    "within 30 degrees": 0.737037037037037,
+    "signed median": 0.7591238882787508
+   },
+   "Phantom4-random flight-01 14-12": {
+    "seconds": 495,
+    "median error": 4.347461180802441,
+    "within 15 degrees": 0.8626262626262626,
+    "within 30 degrees": 0.901010101010101,
+    "signed median": 0.15781947280663644
+   },
+   "Phantom4-static-flight-02 12-22": {
+    "seconds": 420,
+    "median error": 3.7793162147890484,
+    "within 15 degrees": 0.8547619047619047,
+    "within 30 degrees": 1.0,
+    "signed median": -3.506096166532501
+   },
+   "guess: each flight's usual direction": {
+    "seconds": 3436,
+    "median error": 38.08796985278627,
+    "within 15 degrees": 0.3285797438882421,
+    "within 30 degrees": 0.43742724097788127
+   }
+  },
+  "4 microphones": {
+   "all": {
+    "seconds": 3436,
+    "median error": 4.332720601210951,
+    "within 15 degrees": 0.8131548311990687,
+    "within 30 degrees": 0.8876600698486612
+   },
+   "in alert": {
+    "seconds": 2235,
+    "median error": 4.041895993116498,
+    "within 15 degrees": 0.8756152125279643,
+    "within 30 degrees": 0.9494407158836689
+   },
+   "not in alert": {
+    "seconds": 1201,
+    "median error": 5.067124318780742,
+    "within 15 degrees": 0.6969192339716903,
+    "within 30 degrees": 0.7726894254787677
+   },
+   "10-25 m": {
+    "seconds": 841,
+    "median error": 5.617105734895802,
+    "within 15 degrees": 0.7847800237812128,
+    "within 30 degrees": 0.985731272294887
+   },
+   "25-50 m": {
+    "seconds": 1071,
+    "median error": 4.809413948517715,
+    "within 15 degrees": 0.954248366013072,
+    "within 30 degrees": 0.996265172735761
+   },
+   "50-100 m": {
+    "seconds": 1003,
+    "median error": 2.6430359903738463,
+    "within 15 degrees": 0.8693918245264207,
+    "within 30 degrees": 0.8933200398803589
+   },
+   "100-150 m": {
+    "seconds": 416,
+    "median error": 6.921583132173623,
+    "within 15 degrees": 0.5264423076923077,
+    "within 30 degrees": 0.5673076923076923
+   },
+   "150-500 m": {
+    "seconds": 105,
+    "median error": 84.42969996314861,
+    "within 15 degrees": 0.2,
+    "within 30 degrees": 0.20952380952380953
+   },
+   "10-25 m, in alert": {
+    "seconds": 608,
+    "median error": 5.263319961564022,
+    "within 15 degrees": 0.7976973684210527,
+    "within 30 degrees": 0.9819078947368421
+   },
+   "25-50 m, in alert": {
+    "seconds": 877,
+    "median error": 4.855443324901671,
+    "within 15 degrees": 0.9589509692132269,
+    "within 30 degrees": 0.9965792474344356
+   },
+   "50-100 m, in alert": {
+    "seconds": 587,
+    "median error": 2.602096278062618,
+    "within 15 degrees": 0.9131175468483816,
+    "within 30 degrees": 0.9352640545144804
+   },
+   "100-150 m, in alert": {
+    "seconds": 161,
+    "median error": 5.551185748132241,
+    "within 15 degrees": 0.5838509316770186,
+    "within 30 degrees": 0.6273291925465838
+   },
+   "150-500 m, in alert": {
+    "seconds": 2
+   },
+   "Align random flights 16-37": {
+    "seconds": 478,
+    "median error": 2.7600863072700434,
+    "within 15 degrees": 0.9853556485355649,
+    "within 30 degrees": 0.9895397489539749,
+    "signed median": 1.7608876438039687
+   },
+   "Mavic static flights 01 14-36": {
+    "seconds": 693,
+    "median error": 10.186424505146078,
+    "within 15 degrees": 0.797979797979798,
+    "within 30 degrees": 0.9826839826839827,
+    "signed median": 9.343116606998706
+   },
+   "Phantom4-linear flight-02 12-47": {
+    "seconds": 1350,
+    "median error": 3.3253020053371074,
+    "within 15 degrees": 0.7377777777777778,
+    "within 30 degrees": 0.7674074074074074,
+    "signed median": 1.221942874855955
+   },
+   "Phantom4-random flight-01 14-12": {
+    "seconds": 495,
+    "median error": 4.535995946140758,
+    "within 15 degrees": 0.8484848484848485,
+    "within 30 degrees": 0.8888888888888888,
+    "signed median": 1.6057854104158196
+   },
+   "Phantom4-static-flight-02 12-22": {
+    "seconds": 420,
+    "median error": 3.478737394130576,
+    "within 15 degrees": 0.8428571428571429,
+    "within 30 degrees": 1.0,
+    "signed median": -2.4436463313679297
+   },
+   "guess: each flight's usual direction": {
+    "seconds": 3436,
+    "median error": 38.08796985278627,
+    "within 15 degrees": 0.3285797438882421,
+    "within 30 degrees": 0.43742724097788127
+   }
+  }
+ }
+}
