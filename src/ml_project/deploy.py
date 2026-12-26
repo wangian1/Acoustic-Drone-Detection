@@ -12,6 +12,13 @@ import numpy as np
 from .features import HOP, N_FFT, N_MELS, SR
 
 
+def highpass(x, hz):
+    """Remove wind and handling rumble below `hz`. x: (..., samples), one second each."""
+    from scipy.signal import butter, sosfiltfilt
+    x = np.asarray(x, np.float32)
+    return sosfiltfilt(butter(4, hz, "high", fs=SR, output="sos"), x, axis=-1, padlen=1600).astype(np.float32)
+
+
 def mel_filters():
     import librosa
     return librosa.filters.mel(sr=SR, n_fft=N_FFT, n_mels=N_MELS).astype(np.float32)
@@ -40,13 +47,15 @@ class FrontEnd:
 class YamnetFrontEnd:
     """YAMNet's features (natural-log mel, 98 frames x 64 bands) in plain numpy."""
 
-    def __init__(self, filters):
-        self.fb = np.asarray(filters, np.float32)
+    def __init__(self, filters, cut=0):
+        self.fb, self.cut = np.asarray(filters, np.float32), cut      # cut: high-pass in Hz, 0 for none
         self.win = (0.5 - 0.5 * np.cos(2 * np.pi * np.arange(400) / 400)).astype(np.float32)
 
     def __call__(self, x):
         x = np.asarray(x, np.float32)
         x = x - x.mean()
+        if self.cut:
+            x = highpass(x, self.cut)
         x = x * (0.05 / max(float(np.sqrt((x ** 2).mean())), 1e-5))
         frames = np.lib.stride_tricks.sliding_window_view(x, 400)[::HOP]
         m = np.abs(np.fft.rfft(frames * self.win, 512, axis=1)).astype(np.float32)
@@ -56,12 +65,16 @@ class YamnetFrontEnd:
 def load_front(folder):
     z = np.load(Path(folder) / "frontend.npz")
     if "kind" in z and str(z["kind"]) == "yamnet":
-        return YamnetFrontEnd(z["filters"])
+        return YamnetFrontEnd(z["filters"], int(z["cut"]) if "cut" in z else 0)
     return FrontEnd(float(z["mu"]), float(z["sd"]), z["filters"])
 
 
-def export(model, folder, calib_clips):
-    """Write model.onnx, model_int8.onnx and frontend.npz to `folder`."""
+def export(model, folder, calib_clips, cut=0):
+    """Write model.onnx, model_int8.onnx and frontend.npz to `folder`.
+
+    With `cut`, the device removes sound below that many Hz itself; pass
+    unfiltered `calib_clips`. Only for YAMNet models.
+    """
     import torch
     from onnxruntime.quantization import (CalibrationDataReader, QuantFormat, QuantType,
                                           quantize_static)
@@ -70,7 +83,7 @@ def export(model, folder, calib_clips):
     folder.mkdir(parents=True, exist_ok=True)
     model = model.cpu().eval()
     if model.kind == "yamnet":
-        np.savez(folder / "frontend.npz", kind="yamnet", filters=model.fb.numpy())
+        np.savez(folder / "frontend.npz", kind="yamnet", filters=model.fb.numpy(), cut=cut)
     else:
         np.savez(folder / "frontend.npz", mu=model.mu.item(), sd=model.sd.item(), filters=mel_filters())
     front = load_front(folder)

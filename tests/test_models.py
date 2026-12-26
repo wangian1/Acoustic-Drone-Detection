@@ -64,3 +64,25 @@ def test_mixed_files_carry_their_background():
     assert noise_parents("mixed_61-bebop_000_") == noise_parents("mixed_membo_61-membo_001_")
     assert esc_group(151085) == esc_group(151080)
     assert noise_parents("Membo_0_000-membo_000_") == ""
+
+
+def test_hard_clips_ignore_the_teacher():
+    class Wrong(torch.nn.Module):
+        def __init__(self, z):
+            super().__init__()
+            self.z = z
+
+        def forward(self, x):
+            return torch.full((len(x),), self.z, device=x.device)
+
+    x = np.random.default_rng(0).integers(-3000, 3000, (32, 16000)).astype(np.int16)
+    y = np.arange(32) % 2
+
+    def gap(hard):
+        out = []
+        for z in (9.0, -9.0):
+            torch.manual_seed(0)
+            out.append(train(CNNDetector(8), x, y, epochs=1, batch=16, teacher=Wrong(z), hard=hard).state_dict())
+        return max(float((p.float() - q.float()).abs().max()) for p, q in zip(*(o.values() for o in out)))
+
+    assert gap(np.ones(32, bool)) < 1e-3 < gap(None)

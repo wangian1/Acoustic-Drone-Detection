@@ -191,12 +191,13 @@ def predict(model, clips, batch=256):
 
 
 def train(model, clips, y, which=(), epochs=12, lr=1e-3, batch=64, seed=0,
-          weights=None, teacher=None, alpha=0.7, temp=2.0, log=None, aug=None, far=None):
+          weights=None, teacher=None, alpha=0.7, temp=2.0, log=None, aug=None, far=None, hard=None):
     """Class-weighted training; pass a `teacher` model to distil.
 
     The teacher scores the same augmented audio the student hears, except that
     `far` (a function that makes clips sound distant) is applied for the student
     only: the teacher is worse at distance, so it judges the near version.
+    Clips marked in `hard` (one bool each) learn from their label alone.
 
     There is no early stopping and no peeking at test data: the schedule is
     fixed in advance, so the test folds stay untouched.
@@ -213,6 +214,7 @@ def train(model, clips, y, which=(), epochs=12, lr=1e-3, batch=64, seed=0,
     # Both classes get half the total weight.
     for c in (0, 1):
         W[Y == c] *= 0.5 * len(Y) / W[Y == c].sum()
+    H = torch.zeros(len(Y), dtype=torch.bool, device=DEVICE) if hard is None else torch.as_tensor(np.array(hard, bool), device=DEVICE)
     noise = X[Y == 0]
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-2)
     steps = epochs * (len(X) // batch)
@@ -234,7 +236,7 @@ def train(model, clips, y, which=(), epochs=12, lr=1e-3, batch=64, seed=0,
                 with torch.no_grad(), torch.autocast(DEVICE, torch.bfloat16):
                     target = teacher(x).float()
                 soft = bce(z / temp, torch.sigmoid(target / temp), reduction="none") * temp ** 2
-                loss = (1 - alpha) * loss + alpha * soft
+                loss = torch.where(H[i], loss, (1 - alpha) * loss + alpha * soft)
             loss = (loss * W[i]).mean()
             opt.zero_grad()
             loss.backward()

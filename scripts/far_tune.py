@@ -138,8 +138,8 @@ def choose():
     print("winner:", winner, flush=True)
 
 
-def final():
-    name = (OUT / "winner.txt").read_text().strip()
+def final(name=None):
+    name = name or (OUT / "winner.txt").read_text().strip()
     sc, seeds = Scorer(), (0, 1, 2)
     ms = {n: {k: sc.measure(n, k, seeds) for k in a.FOLDS} for n in (LIVE, name)}
     tab = {n: summary(list(v.values())) for n, v in ms.items()}

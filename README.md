@@ -227,6 +227,32 @@ Some training clips, drone and background, are made to sound far away: air absor
 
 The second setting was chosen from three without scoring Salford. With both models held to 1% false alarms on traffic, it caught 32% at 50-100 m against 20% (95% interval of the change: 5 to 19 points). That was a secondary measure, not the deciding one. Salford's 14 flights have now been used for two tests, so further tuning needs other recordings with known distances.
 
+### Training on real distant drones (not used in the live detector)
+
+About 91 minutes of the DDL set (a DJI Mini 2 and a Phantom 4 Pro at 0-150 m) were added to training, with the same pass marks. DDL has no drone-free audio, and that caused trouble. Averages of 3 copies, Salford at 1% false alarms on the reserved clips:
+
+| Version | Salford 0-50 m | 50-100 m | 100-260 m | Normal Pd@1% FA | Traffic flagged | Verdict |
+|---|---|---|---|---|---|---|
+| Live recipe | 63% | 34% | 7% | 0.813 | 4.2% | |
+| With DDL (`scripts/ddl_test.sh`) | 73% | 82% | 93% | 0.794 | 3.5% | **False pass** |
+| Rumble filter only (`scripts/rumble_test.sh`) | 63% | 28% | 9% | 0.803 | 3.8% | Failed on distance |
+| Rumble filter and DDL (`scripts/rumble_test.sh`) | 67% | 58% | 55% | 0.772 | 3.8% | Failed on normal clips |
+
+**Why the first result is false.** Detection rose with distance, which a real drone detector should not do. The models had learned that wind rumble means "drone": with everything below 60 Hz removed from the test clips, 50-100 m fell from 82% to 30%, no better than the live recipe (32%). The second experiment therefore removes sound below 60 Hz in training and in use, and adds two pass marks: detection must not rise with distance, and rumble added to drone-free sound must not raise false alarms. The remaining gain with DDL also shrinks as more low sound is removed (at 200 Hz: 17% against 19%), so it is not trusted either.
+
+The filter alone did make the model steadier in wind: loud added rumble raised false alarms from 1.5% to 1.8%, against 1.7% to 3.8% without it. Salford has now been used for four tests. Further work needs recordings with and without a drone from the same microphone and place.
+
+### Live detector on the Berne flights
+
+Eight flights with GPS distances, never used for training or tuning (`scripts/berne_test.py`). Share of time in alert at the live threshold:
+
+| | 0-50 m | 50-100 m | 100-150 m | beyond 150 m |
+|---|---|---|---|---|
+| Every second scored | 84% | 50% | 31% | 0% |
+| As the live program runs | 80% | 38% | 20% | 0% |
+
+These recordings are very quiet, and the live program does not score seconds below -80 dBFS: 16-bit rounding there turns plain background into false alerts (`scripts/quiet_check.py`). Set the microphone level well above that.
+
 ## Running the detector
 
 ```bash
@@ -293,6 +319,8 @@ This is an **educational, non-commercial** project. Do not use the data, or mode
 | [DroneNoise Database](https://salford.figshare.com/articles/dataset/DroneNoise_Database/22133411), Ramos-Romero et al. | drone | CC BY 4.0 |
 | [Drone fault dataset](https://doi.org/10.5281/zenodo.7779574), Yi et al. 2023 | drone | CC BY 4.0 |
 | [TUT Acoustic Scenes 2017](https://doi.org/10.5281/zenodo.1040168), Mesaros et al. | background | Non-commercial |
+| [DDL](https://zenodo.org/records/6459183) | extra drones, experiments only | CC BY 4.0 |
+| [Berne flights](https://zenodo.org/records/17525811), Fraunhofer IDMT 2025 | distance test only | CC BY 4.0 |
 | [IDMT-Traffic](https://doi.org/10.5281/zenodo.7551553) | background | CC BY-NC-ND 4.0 |
 | [UAV and speech signals](https://zenodo.org/records/15190811), Mięsikowska 2023 | extra drones (speech clips not used) | CC BY 4.0 |
 | [16-channel small-drone dataset](https://zenodo.org/records/23613504), Wang et al. 2026 | extra drone + background | CC BY 4.0 |
