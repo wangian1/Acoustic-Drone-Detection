@@ -1,0 +1,23 @@
+{
+  "model_dirs": [
+    "models/drone_2s_s0",
+    "models/drone_2s_s1",
+    "models/drone_2s_s2"
+  ],
+  "model": "model_int8.onnx",
+  "clip_seconds": 2,
+  "hop_seconds": 1.0,
+  "target_fa": 0.00064,
+  "threshold_logit": 5.17306649684906,
+  "rules": [
+    {
+      "seconds": 2,
+      "threshold": 5.17306649684906
+    },
+    {
+      "seconds": 30,
+      "threshold": -0.2886358392735327
+    }
+  ],
+  "calibrated_on": "21.9 h of TAU Mobile, nine devices, 2026-12-26"
+}

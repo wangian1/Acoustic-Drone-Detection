@@ -262,6 +262,8 @@ uv run python -m ml_project.live --mic --calibrate      # reset the threshold fo
 uv run python scripts/field_range.py flight.wav distances.csv   # your own distance test
 ```
 
+**Optional: `--config config/detector_2or30.json`.** It uses the two-second models and alerts if the mean of the last 2 or the last 30 scores is high enough (`scripts/install_2or30.py`). At the same 1.8 false alerts per hour on city sound, on DDL recordings it catches 94% of drones arriving within 25 m in 2 seconds (default: 8%, and 87% in 3 seconds) and is in alert 51% of the time at 50-100 m (default: 33%). DDL also helped choose this rule, so expect a little less. The cost: in a quiet field it is in false alert 1.9% of the time instead of 0.35%, and an alert stays on for about 17 seconds after the drone has gone. Calibrate it with at least 30 minutes of your own background.
+
 Model, threshold and alert rule are in `config/detector.json`. The live detector has been checked on recordings only, not yet with a real microphone.
 
 ## Rerunning everything

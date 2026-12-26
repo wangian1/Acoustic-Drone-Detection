@@ -1,7 +1,9 @@
 """Live detector: ring buffer -> score -> smoothing over seconds -> alert + log.
 
 With "average_seconds": m in the config, it alerts when the mean of the last m
-scores reaches the threshold; otherwise when k of the last n scores do.
+scores reaches the threshold; otherwise when k of the last n scores do. With
+"rules": [{"seconds": 2, "threshold": x}, ...] it alerts when any of several
+means reaches its own threshold. "clip_seconds" is what the model hears at once.
 
     uv run python -m ml_project.live --mic                 # listen to a microphone
     uv run python -m ml_project.live --file flight.wav     # replay a recording
@@ -38,8 +40,12 @@ class Detector:
         self.score = score or load_detector(cfg, ROOT).logit
         self.threshold, self.average = cfg["threshold_logit"], cfg.get("average_seconds")
         self.k = cfg.get("k")
-        self.recent = collections.deque(maxlen=self.average or cfg["n"])
-        self.buf, self.pos, self.filled = np.zeros(SR, np.float32), 0, 0
+        self.rules = [(q["seconds"], q["threshold"]) for q in cfg.get("rules", [])]
+        if self.average:
+            self.rules = [(self.average, self.threshold)]
+        self.recent = collections.deque(maxlen=max(m for m, _ in self.rules) if self.rules else cfg["n"])
+        self.size = SR * cfg.get("clip_seconds", 1)
+        self.buf, self.pos, self.filled = np.zeros(self.size, np.float32), 0, 0
         self.lock = threading.Lock()       # audio arrives on another thread
         self.log = None
         if log_dir:
@@ -52,34 +58,39 @@ class Detector:
                 self.log.writerow(["time", "score", "level_dbfs", "fired", "alert", "latency_ms", "clip"])
 
     def push(self, x):
-        """Overwrite the oldest samples in the one-second ring buffer."""
-        x = np.asarray(x, np.float32)[-SR:]
+        """Overwrite the oldest samples in the ring buffer."""
+        x = np.asarray(x, np.float32)[-self.size:]
         with self.lock:
-            i = (self.pos + np.arange(len(x))) % SR
+            i = (self.pos + np.arange(len(x))) % self.size
             self.buf[i] = x
-            self.pos = (self.pos + len(x)) % SR
-            self.filled = min(SR, self.filled + len(x))
+            self.pos = (self.pos + len(x)) % self.size
+            self.filled = min(self.size, self.filled + len(x))
 
-    def last_second(self):
+    def latest(self):
         with self.lock:
             return np.roll(self.buf, -self.pos)
 
+    def means(self):
+        """Mean of the last m scores for each rule; None until min(m, 5) scores exist."""
+        z = list(self.recent)
+        return [float(np.mean(z[-m:])) if len(z) >= min(m, 5) else None for m, _ in self.rules]
+
     def check(self, now=None):
-        """Score the last second. Returns None until a full second is buffered."""
-        if self.filled < SR:
+        """Score the latest clip. Returns None until a full clip is buffered."""
+        if self.filled < self.size:
             return None
-        t0, x = time.perf_counter(), self.last_second()
+        t0, x = time.perf_counter(), self.latest()
         quiet = x.std() <= QUIET
         z = QUIET_LOGIT if quiet else self.score(x)
         fired = not quiet and z >= self.threshold
-        self.recent.append(z if self.average else fired)
-        mean = float(np.mean(self.recent)) if self.average and len(self.recent) == self.average else None
-        alert = mean is not None and mean >= self.threshold if self.average else sum(self.recent) >= self.k
+        self.recent.append(z if self.rules else fired)
+        means = self.means()
+        alert = any(v is not None and v >= t for v, (_, t) in zip(means, self.rules)) if self.rules else sum(self.recent) >= self.k
         ms = (time.perf_counter() - t0) * 1e3
-        r = {"score": float(1 / (1 + np.exp(-z))), "logit": z, "mean": mean, "fired": fired, "alert": alert, "ms": ms}
+        r = {"score": float(1 / (1 + np.exp(-z))), "logit": z, "means": means, "fired": fired, "alert": alert, "ms": ms}
         if self.log:
             now, clip = now or dt.datetime.now(), ""
-            if alert and (fired or self.average):
+            if alert and (fired or self.rules):
                 import soundfile as sf
                 clip = now.strftime("%Y%m%d_%H%M%S_%f")[:-3] + ".wav"
                 sf.write(self.dir / "clips" / clip, x, SR)
@@ -137,10 +148,12 @@ def main():
     cfg = load_config(a.config)
     det = Detector(cfg, log_dir=None if a.calibrate else a.log)
     device = int(a.device) if a.device and a.device.isdigit() else a.device
-    logits = []
+    logits = [[] for _ in det.rules or [0]]
 
     def on_result(t, r):
-        logits.append(r["mean"] if det.average else r["logit"])
+        for v, z in zip(logits, r["means"] if det.rules else [r["logit"]]):
+            if z is not None:
+                v.append(z)
         show(t, r)
 
     try:
@@ -151,16 +164,18 @@ def main():
     except KeyboardInterrupt:
         pass
     if a.calibrate:
-        logits = [z for z in logits if z is not None]
-        need = int(np.ceil(1 / cfg["target_fa"]))
-        if len(logits) < need:
-            sys.exit(f"only {len(logits)} scores; need at least {need} for a {cfg['target_fa']:.2%} false-alarm rate")
+        # With several rules, target_fa is the share of time allowed for each of them.
+        few, need = min(map(len, logits)), int(np.ceil(1 / cfg["target_fa"]))
+        if few < need:
+            sys.exit(f"only {few} scores; need at least {need} for a {cfg['target_fa']:.2%} false-alarm rate")
         # A quiet room must not make the detector jumpier than it was shipped.
-        floor = cfg.setdefault("shipped_threshold_logit", cfg["threshold_logit"])
-        cfg["threshold_logit"] = max(floor, calibrate_threshold(logits, cfg["target_fa"]))
-        cfg["calibrated_on"] = f"{len(logits)} local background scores, {dt.date.today()}"
+        for z, (q, key) in zip(logits, [(r, "threshold") for r in cfg.get("rules", [])] or [(cfg, "threshold_logit")]):
+            q[key] = max(q.setdefault("shipped_" + key, q[key]), calibrate_threshold(z, cfg["target_fa"]))
+            print(f"new threshold: logit {q[key]:.3f}, saved to {a.config}")
+        if cfg.get("rules"):
+            cfg["threshold_logit"] = cfg["rules"][0]["threshold"]
+        cfg["calibrated_on"] = f"{few} local background scores, {dt.date.today()}"
         Path(a.config).write_text(json.dumps(cfg, indent=2) + "\n")
-        print(f"new threshold: logit {cfg['threshold_logit']:.3f}, saved to {a.config}")
 
 
 if __name__ == "__main__":

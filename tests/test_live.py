@@ -19,7 +19,7 @@ def test_ring_buffer_keeps_last_second():
     x = np.arange(40000, dtype=np.float32)
     for i in range(0, 40000, 700):
         d.push(x[i:i + 700])
-    assert np.array_equal(d.last_second(), x[-16000:])
+    assert np.array_equal(d.latest(), x[-16000:])
 
 
 def test_no_score_before_one_second():
@@ -80,3 +80,21 @@ def test_one_quiet_second_does_not_block_an_alert():
         got.append(d.check()["alert"])
     # Mean with one quiet second: (4 * 9 - 6.2) / 5 = 5.96. Silence alone never alerts.
     assert got[:4] == [False] * 4 and got[4] and not got[-1]
+
+
+def test_two_rules_fast_and_patient():
+    cfg = dict(threshold_logit=5.0, clip_seconds=2, rules=[dict(seconds=2, threshold=5.0), dict(seconds=30, threshold=0.0)])
+    noise = np.random.default_rng(0).normal(size=16000)
+
+    def run(scores):
+        z, out = iter(scores), []
+        d = Detector(cfg, score=lambda x: next(z))
+        d.push(noise)
+        assert d.check() is None                  # two seconds must be buffered
+        for _ in scores:
+            d.push(noise)
+            out.append(d.check()["alert"])
+        return out
+    assert run([-6] * 30 + [9, 9]) == [False] * 31 + [True]          # loud: two scores are enough
+    slow = run([-6] * 30 + [4] * 30)                                  # faint: only the long mean reaches its threshold
+    assert slow.index(True) == 47 and slow[-1]
