@@ -80,32 +80,33 @@ def flip(path):
         return all_folds(resample_poly(sf.read(io.BytesIO(z.read("dataset/" + path)), dtype="float32")[0], 1, 3).astype(np.float32))
 
 
-def main():
-    par, out = Parallel(12), {}
+def sources():
+    """What to score, in the order main() uses: file groups for DDL, TAU, traffic and the Flip background."""
     runs = [g.iloc[:len(g) // 10 * 10] for g in ddl.runs(ddl.files()) if len(g) >= 50]
-    out["ddl"] = par(delayed(ddl_run)(g) for g in sorted(runs, key=len, reverse=True))
-    print("DDL", flush=True)
     place = collections.defaultdict(dict)
     for p in sorted((data.RAW / "tau_mobile").glob("*.audio.*.zip")):
         for n in zipfile.ZipFile(p).namelist():
             if n.endswith("-a.wav"):
                 q = n.split("/")[-1].split("-")
                 place[tuple(q[:3])][int(q[3])] = (p, n)
-    out["tau"] = par(delayed(tau_place)([v[i] for i in sorted(v)]) for v in place.values() if len(v) >= 3)
-    print("TAU", flush=True)
     by = collections.defaultdict(list)
     for p in sorted((data.RAW / "idmt_traffic" / "IDMT_Traffic" / "audio").glob("*.wav")):
         n = p.stem.split("_")
         by[n[1], "SE" if "SE" in n else "ME", p.stem[-3:]].append(p)
-    out["road"] = par(delayed(road)(v[i:i + 150]) for v in by.values() for i in range(0, len(v), 150))
-    print("road", flush=True)
     with zipfile.ZipFile(data.RAW / "dji_flip" / extra.FLIP) as z:
         t = pd.read_csv(io.BytesIO(z.read("dataset/metadata/files.csv")))
-    out["flip"] = par(delayed(flip)(p) for p in t[t.relative_path.str.contains("real_background") & (t.channel_index == 0)].relative_path)
+    return {"ddl": sorted(runs, key=len, reverse=True), "tau": [[v[i] for i in sorted(v)] for v in place.values() if len(v) >= 3],
+            "road": [v[i:i + 150] for v in by.values() for i in range(0, len(v), 150)],
+            "flip": list(t[t.relative_path.str.contains("real_background") & (t.channel_index == 0)].relative_path)}
+
+
+def main():
+    par, items = Parallel(12), sources()
+    f = {"ddl": ddl_run, "tau": tau_place, "road": road, "flip": flip}
+    out = {n: par(delayed(f[n])(v) for v in items[n]) for n in f}
     out["near"] = [(s, pool.SOURCE_FOLD[s], c, z) for s, v in two.drone_streams().items()
                    for (x, c), z in zip(v, par(delayed(score)(x / np.float32(32768), pool.SOURCE_FOLD[s]) for x, _ in v))]
     pd.to_pickle(out, CACHE)
-    print("done", flush=True)
 
 
 if __name__ == "__main__":

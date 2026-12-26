@@ -242,6 +242,28 @@ About 91 minutes of the DDL set (a DJI Mini 2 and a Phantom 4 Pro at 0-150 m) we
 
 The filter alone did make the model steadier in wind: loud added rumble raised false alarms from 1.5% to 1.8%, against 1.7% to 3.8% without it. Salford has now been used for four tests. Further work needs recordings with and without a drone from the same microphone and place.
 
+### Training on a quiet drone in a field (not used in the live detector)
+
+Two Western Sydney flights (a DJI Air 3 up to 75 m away) were added to training, this time with drone-free sound from the same microphones and days (`scripts/wsu_test.sh`). Tested on two other flights, with the "2 or 30 seconds" rule and pass marks fixed before scoring:
+
+| | Live recipe | With Air 3 | Needed | |
+|---|---|---|---|---|
+| Time in alert at 25-75 m | 30% | 54% | at least 40% | Passed |
+| False time, held-out field sound (8 minutes) | 0% | 16% | at most 0.5% | **Failed** |
+| False time, road traffic | 0.15% | 34% | at most 0.25% | **Failed** |
+| Hidden drones, close by | 83% | 77% | at least 80% | **Failed** |
+| DDL, 0-50 m | 96% | 96% | at least 93% | Passed |
+
+**The longer range is not real.** With thresholds raised until both versions stay within the traffic and field limits (`scripts/wsu_equal.py`), the gain is gone and other drones suffer:
+
+| At similar false alarms | Live recipe | With Air 3 |
+|---|---|---|
+| November / October flight, 25-75 m | 12% / 47% | 12% / 46% |
+| DDL, all distances | 51% | 40% |
+| Hidden drones, close by | 83% | 72% |
+
+The likely reason is that beyond 50 m this drone is about as loud as the field, so many "drone" clips are mostly background. That was not tested separately. Adding real distant clips has now failed twice, so a better or directional microphone, or several spread over the area, looks more promising than more training of this kind.
+
 ### Live detector on the Berne flights
 
 Eight flights with GPS distances, never used for training or tuning (`scripts/berne_test.py`). Share of time in alert at the live threshold:

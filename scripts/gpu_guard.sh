@@ -4,7 +4,7 @@
 # RTX 5070 limits: 84 C max operating, 86 C slowdown, 89 C shutdown.
 cd "$(dirname "$0")/.." || exit 1
 HOT=${1:-78}; COOL=${2:-62}; FOLLOW=$3; LOG=data/logs/gpu.csv; EV=data/logs/gpu_events.log
-JOBS='python.* scripts/(average_small|install_average|two_seconds|two_seconds_full|far_test|far_tune|ddl_test|rumble_test|improve_small|run_extra|range_curve|false_alarms)\.py'
+JOBS='python.* scripts/(average_small|install_average|two_seconds|two_seconds_full|far_test|far_tune|ddl_test|rumble_test|wsu_test|improve_small|run_extra|range_curve|false_alarms)\.py'
 paused=0; hot=0; bad=0
 say() { echo "$(date '+%F %T') $*" >> $EV; }
 resume() { pkill -CONT -f "$JOBS"; paused=0; }
