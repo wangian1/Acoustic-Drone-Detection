@@ -31,7 +31,7 @@ from ml_project.deploy import load_config, load_detector  # noqa: E402
 from ml_project.live import QUIET, QUIET_LOGIT  # noqa: E402
 
 SR, N, LEVELS = data.SR, 3000, [None, -70, -75, -78, -79, -80, -81, -82, -84, -86, -88, -90, -95, -100]
-CFG = load_config(data.ROOT / "config" / "detector.json")
+CFG = load_config(data.ROOT / "config" / "detector_v3.json")
 OUT = data.ROOT / "results" / "quiet_check.json"
 TAU = data.PROCESSED / "two_seconds" / "tau.npy"
 

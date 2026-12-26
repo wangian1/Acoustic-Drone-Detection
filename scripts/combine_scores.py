@@ -27,7 +27,7 @@ from ml_project import data, ddl, extra, pool  # noqa: E402
 from ml_project.deploy import OnnxDetector, load_config  # noqa: E402
 
 SR, CACHE = data.SR, data.PROCESSED / "combine_scores.pkl"
-CFG = load_config(data.ROOT / "config" / "detector.json")
+CFG = load_config(data.ROOT / "config" / "detector_v3.json")
 P = data.PROCESSED
 
 

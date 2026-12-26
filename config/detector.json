@@ -1,20 +1,23 @@
 {
   "model_dirs": [
-    "models/drone_cnn_v2",
-    "models/drone_cnn_v2_s1",
-    "models/drone_cnn_v2_s2"
+    "models/drone_2s_s0",
+    "models/drone_2s_s1",
+    "models/drone_2s_s2"
   ],
   "model": "model_int8.onnx",
+  "clip_seconds": 2,
   "hop_seconds": 1.0,
-  "average_seconds": 5,
-  "target_fa": 0.00189,
-  "threshold_logit": 2.343374848377688,
-  "threshold_for_alerts_per_hour": {
-    "1": 3.6265,
-    "3": 2.3434,
-    "5": 1.4692,
-    "10": 0.0892,
-    "15": -0.6501
-  },
-  "calibrated_on": "6000 TAU Mobile clips, 3 false alerts per hour, 2026-12-24"
+  "target_fa": 0.00064,
+  "threshold_logit": 5.17306649684906,
+  "rules": [
+    {
+      "seconds": 2,
+      "threshold": 5.17306649684906
+    },
+    {
+      "seconds": 30,
+      "threshold": -0.2886358392735327
+    }
+  ],
+  "calibrated_on": "21.9 h of TAU Mobile, nine devices, 2026-12-26"
 }

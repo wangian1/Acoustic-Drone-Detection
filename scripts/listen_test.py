@@ -44,7 +44,7 @@ from ml_project import data, ddl, extra, pool  # noqa: E402
 from ml_project.deploy import OnnxDetector, load_config, load_detector  # noqa: E402
 
 SR, WINDOWS, TARGET, MIN = data.SR, (5, 10, 15, 20, 30), 3, 5
-CFG = load_config(data.ROOT / "config" / "detector.json")
+CFG = load_config(data.ROOT / "config" / "detector_v3.json")
 CACHE = data.PROCESSED / "listen_test.pkl"
 BINS = [(0, 50), (50, 100), (100, 150), (150, 250)]
 

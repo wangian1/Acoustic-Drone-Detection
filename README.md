@@ -195,7 +195,7 @@ From 14 Salford flyovers at a documented 15 m/s and 10 m height, with the closes
 
 ### Averaging models and seconds (`scripts/average_small.py`)
 
-**This is what the live detector uses:** the average of three copies of the small model (`models/drone_cnn_v2`, `_s1`, `_s2`), averaged again over the last 5 seconds, with the threshold set for 3 false alerts per hour on TAU Mobile (`scripts/install_average.py`). The false-alarm and distance results above were measured with one copy and the earlier 3-of-5 rule.
+**The live detector used this until 2026-12-26** (now see [Running the detector](#running-the-detector))**:** the average of three copies of the small model (`models/drone_cnn_v2`, `_s1`, `_s2`), averaged again over the last 5 seconds, with the threshold set for 3 false alerts per hour on TAU Mobile (`scripts/install_average.py`). The false-alarm and distance results above were measured with one copy and the earlier 3-of-5 rule.
 
 **Three copies of the small model.** The number three and the pass mark (3 points) were fixed in advance. INT8, ten hidden sources:
 
@@ -262,7 +262,17 @@ uv run python -m ml_project.live --mic --calibrate      # reset the threshold fo
 uv run python scripts/field_range.py flight.wav distances.csv   # your own distance test
 ```
 
-**Optional: `--config config/detector_2or30.json`.** It uses the two-second models and alerts if the mean of the last 2 or the last 30 scores is high enough (`scripts/install_2or30.py`). At the same 1.8 false alerts per hour on city sound, on DDL recordings it catches 94% of drones arriving within 25 m in 2 seconds (default: 8%, and 87% in 3 seconds) and is in alert 51% of the time at 50-100 m (default: 33%). DDL also helped choose this rule, so expect a little less. The cost: in a quiet field it is in false alert 1.9% of the time instead of 0.35%, and an alert stays on for about 17 seconds after the drone has gone. Calibrate it with at least 30 minutes of your own background.
+**The default setting is "2 or 30 seconds"** (since 2026-12-26, `scripts/install_2or30.py`). Three two-second models are averaged, and an alert is raised if the mean of the last 2 or the last 30 scores is over its own threshold. The previous default, the mean of 5 seconds on one-second models, is kept in `config/detector_v3.json`. Both raise 1.8 false alerts per hour on city sound from nine devices. The results above were measured with the previous one unless stated.
+
+| | Previous (5 s) | Default (2 or 30 s) |
+|---|---|---|
+| DDL drones arriving within 25 m, caught in 2 s / 3 s | 8% / 87% | 94% / 94% |
+| DDL, time in alert at 50-100 m, never closer in the last 30 s | 33% | 51% |
+| Western Sydney (DJI Air 3), 0-25 / 25-50 / 50-75 m | 69% / 23% / 8% | 74% / 31% / 15% |
+| Western Sydney, 15 minutes of field sound without a drone | no false alert | no false alert |
+| DJI Flip set's field background, time in false alert | 0.35% | 1.9% |
+
+DDL also helped choose this rule. An alert stays on for about 17 seconds after a near drone has gone. The Air 3 is about as loud as the field itself beyond 50 m (`scripts/field_check.py`), so little can be heard further out with one ordinary microphone. Calibrate with at least 30 minutes of your own background.
 
 Model, threshold and alert rule are in `config/detector.json`. The live detector has been checked on recordings only, not yet with a real microphone.
 
@@ -322,6 +332,7 @@ This is an **educational, non-commercial** project. Do not use the data, or mode
 | [Drone fault dataset](https://doi.org/10.5281/zenodo.7779574), Yi et al. 2023 | drone | CC BY 4.0 |
 | [TUT Acoustic Scenes 2017](https://doi.org/10.5281/zenodo.1040168), Mesaros et al. | background | Non-commercial |
 | [DDL](https://zenodo.org/records/6459183) | extra drones, experiments only | CC BY 4.0 |
+| [Western Sydney UAV localization set](https://research-data.westernsydney.edu.au/published/1f8cceb0801b11f189a547c836cf5bee/), Rodríguez et al. 2026 | drone + field background with GPS | CC BY-SA 4.0 |
 | [Berne flights](https://zenodo.org/records/17525811), Fraunhofer IDMT 2025 | distance test only | CC BY 4.0 |
 | [IDMT-Traffic](https://doi.org/10.5281/zenodo.7551553) | background | CC BY-NC-ND 4.0 |
 | [UAV and speech signals](https://zenodo.org/records/15190811), Mięsikowska 2023 | extra drones (speech clips not used) | CC BY 4.0 |

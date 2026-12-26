@@ -3,7 +3,7 @@
 Zenodo 17525811, CC BY 4.0: 30-second pieces of 8 flights, 8 microphones.
 Only microphone 1 is used. Nothing is tuned here. Three measures by distance:
 
-  live alert   mean of 5 seconds against the live threshold, as in config/detector.json
+  live alert   mean of 5 seconds against the live threshold, as in config/detector_v3.json (the default until 2026-12-26)
   1% reserved  single seconds, threshold at 1% false alarms on the reserved clips
   1% traffic   single seconds, threshold at 1% false alarms on IDMT-Traffic
 
@@ -33,7 +33,7 @@ from ml_project.pool import first_channel  # noqa: E402
 
 SR = data.SR
 ZIP = data.RAW / "berne" / "MicArrayData30s.zip"
-CFG = load_config(data.ROOT / "config" / "detector.json")
+CFG = load_config(data.ROOT / "config" / "detector_v3.json")
 BINS = [0, 25, 50, 75, 100, 150, 200, 500]
 M = CFG["average_seconds"]
 
