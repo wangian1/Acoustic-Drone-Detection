@@ -4,8 +4,6 @@ The full record of the project: every experiment, including those that failed, h
 
 A detector that takes one second of microphone audio at 16 kHz and produces a drone/no-drone score. Eventually it will run continuously, smooth consecutive decisions into alerts, and work on unfamiliar microphones and in unfamiliar places.
 
-Source document: [Acoustic drone detection — project primer](<Acoustic drone detection — project primer.pdf>), especially the project plan (p.10) and real-data preparation (pp.30-32).
-
 ## Setup
 
 Dependencies are managed with uv (`pyproject.toml` + `uv.lock`). Run everything from the project folder:
