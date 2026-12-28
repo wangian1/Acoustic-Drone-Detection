@@ -1,4 +1,4 @@
-"""Draw the three README figures from results/*.json."""
+"""Draw the three DEVELOPMENT_LOG figures from results/*.json."""
 import json
 
 import matplotlib

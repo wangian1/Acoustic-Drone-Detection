@@ -5,7 +5,7 @@
 
 Files already present with the right size are skipped, and Zenodo/figshare
 files are checked against their published MD5. Read the licences in
-README.md first: several sources are non-commercial or education-only.
+DEVELOPMENT_LOG.md first: several sources are non-commercial or education-only.
 
 DREGON is deliberately not fetched here: its site disallows automated agents.
 Download its zips by hand into data/raw/dregon/ if you want them.
