@@ -25,7 +25,11 @@ The 2-second average catches nearby drones quickly. The 30-second average picks 
 | Berne: 8 flights, DJI Phantom 4 and Mavic among others | 89% | 62% | 42% |
 | DDL: DJI Mini 2 and Phantom 4 Pro | 97% | 51% | 9% |
 
-A quieter drone is much harder. For a DJI Air 3 in a field, it was 74% at 0-25 m, 31% at 25-50 m and 15% at 50-75 m.
+A quieter drone is much harder to hear, so this test uses shorter distances:
+
+| Recordings | 0-25 m | 25-50 m | 50-75 m |
+|---|---|---|---|
+| Western Sydney: 4 flights in a field, DJI Air 3 | 74% | 31% | 15% |
 
 **Other measures**
 
