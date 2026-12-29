@@ -16,6 +16,21 @@ This is an educational project. It has been tested on recordings only, not yet w
 
 The 2-second average catches nearby drones quickly. The 30-second average picks up fainter, more distant ones.
 
+## How it works
+
+The model never works on the raw sound. It looks at a picture of it, called a **spectrogram**: time runs left to right, pitch runs bottom to top, and darker means louder.
+
+![What the model sees: a drone nearby, the same drone far away, and birdsong](results/spectrogram.png)
+
+1. **Draw the picture.** Every second, the last 2 seconds of sound are turned into a spectrogram with 64 pitch bands. The volume is evened out first, so being loud is not a clue by itself.
+2. **Look for patterns.** Spinning propellers hum at a steady pitch, with overtones above it, which shows up as level lines stacked on top of each other. Birds, voices and passing cars usually leave marks that move or change. Nobody programmed these rules: the networks learned from examples what separates drones from other sounds.
+3. **Score it.** Each of the 3 networks gives a score, and the three are averaged. High means "sounds like a drone".
+4. **Decide.** The alert depends on the average over several seconds, so one odd sound is less likely to set it off.
+
+This is also why distance is hard. Far away, the lines fade into the background noise, as in the middle picture, and there is little left to recognise.
+
+<sub>Examples picked for clarity. Drone: Berne flights, Fraunhofer IDMT (CC BY 4.0). Birds: soundbytez, freesound.org (CC BY), via ESC-50.</sub>
+
 ## Results
 
 **Detection by distance:** share of the time a drone was flying that the alert was on. None of these recordings were used to train the model.
