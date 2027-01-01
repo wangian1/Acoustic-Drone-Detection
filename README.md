@@ -33,6 +33,16 @@ This is also why distance is hard. Far away, the lines fade into the background 
 
 ## Results
 
+**Accuracy: about 90% for drones within 50 m** (likely range 86-93%), on about 24 hours of recordings the model was never trained on. It is the average of two scores, so long quiet stretches cannot inflate it:
+
+| Drone within | Detection: alert on while a drone is there | Quiet: no alert while there is none | Accuracy |
+|---|---|---|---|
+| 50 m | 79% | 99.6% | **90%** |
+| 100 m | 60% | 99.6% | 80% |
+| 150 m | 55% | 99.6% | 77% |
+
+It varies a lot between drones: within 50 m, detection was 98% on the DDL recordings, 89% on Berne and 51% for a quiet DJI Air 3 (Western Sydney). The range above does not cover new kinds of drones. Each set counts equally; the drone-free sound is traffic, a field and everyday noises (`scripts/live_accuracy.py`).
+
 **Detection by distance:** share of the time a drone was flying that the alert was on. None of these recordings were used to train the model.
 
 | Recordings | 0-50 m | 50-100 m | 100-150 m |
@@ -54,6 +64,7 @@ A quieter drone is much harder to hear, so this test uses shorter distances:
 | Unfamiliar drones, mostly close by | Alert on 83% of the time, averaged over 8 sources left out of training |
 | False alerts, city sound | 1.8 per hour (22 hours, 9 recording devices) |
 | False alerts, road traffic | 1.2 per hour |
+| False alerts, everyday sounds, mostly ones likely to fool it | 4.2 per hour |
 | Direction, 4 microphones about 15 cm apart | Typically 4° off; within 15° for 88% of the seconds in alert |
 
 How far to trust these:
@@ -86,6 +97,10 @@ uv run python -m ml_project.live --mic --array config/array_example.json   # als
 ```
 
 Direction needs at least 3 microphones on one device; put their positions in the array file. Settings are in `config/detector.json`.
+
+### With the microphone box
+
+A box with four microphones and an ESP32 plugs into a laptop by USB. The laptop shows the alert and a compass with the drone's direction: see [laptop/README.md](laptop/README.md). This has been tested with recordings only, not yet with the real box.
 
 ## Data and licences
 

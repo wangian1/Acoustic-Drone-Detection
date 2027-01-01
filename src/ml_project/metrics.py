@@ -1,8 +1,5 @@
 """Detection metrics and session-grouped evaluation."""
 import numpy as np
-from sklearn.base import clone
-from sklearn.metrics import roc_auc_score, roc_curve
-from sklearn.model_selection import GroupKFold
 
 
 def pd_at_fa(labels, scores, fa):
@@ -11,6 +8,7 @@ def pd_at_fa(labels, scores, fa):
     This summarizes a test ROC curve. It is not an independently calibrated
     operating point: use `calibrate_threshold` + `rates_at` for that.
     """
+    from sklearn.metrics import roc_curve
     # Keep every point: dropping "collinear" ones can skip the last FPR <= fa.
     fpr, tpr, _ = roc_curve(labels, scores, drop_intermediate=False)
     return float(tpr[np.searchsorted(fpr, fa, side="right") - 1])
@@ -18,6 +16,7 @@ def pd_at_fa(labels, scores, fa):
 
 def evaluate(labels, scores, verbose=True):
     """Print AUC, Pd@1% FA and Pd@5% FA, and return them as a dict."""
+    from sklearn.metrics import roc_auc_score
     r = {"auc": float(roc_auc_score(labels, scores)),
          "pd1": pd_at_fa(labels, scores, 0.01),
          "pd5": pd_at_fa(labels, scores, 0.05)}
@@ -42,6 +41,8 @@ def evaluate_grouped(model, X, y, groups, n_splits=5):
     A fresh clone is fitted on each fold's training part and scored on its
     held-out sessions. Returns the per-fold dicts and prints mean and spread.
     """
+    from sklearn.base import clone
+    from sklearn.model_selection import GroupKFold
     X, y, groups = np.asarray(X), np.asarray(y), np.asarray(groups)
     folds = []
     for tr, te in GroupKFold(n_splits=n_splits).split(X, y, groups):

@@ -3,7 +3,6 @@
 Everything works on mono float audio at 16 kHz. The log-mel settings here are
 the single source of truth: training and the live detector both call `log_mel`.
 """
-import librosa
 import numpy as np
 
 SR = 16000
@@ -22,6 +21,7 @@ def log_mel(x, sr=SR):
     For 1 s of audio the shape is (64, 101). The dB reference is fixed at 1.0,
     so loudness is preserved and clips are comparable with each other.
     """
+    import librosa
     S = librosa.feature.melspectrogram(
         y=np.asarray(x, dtype=np.float32), sr=sr,
         n_fft=N_FFT, hop_length=HOP, n_mels=N_MELS)
@@ -50,6 +50,7 @@ def blade_pass_hz(x, sr=SR, fmin=40.0, fmax=1000.0, n_harmonics=4):
 
 def spectral_shape(x, sr=SR):
     """Centroid (Hz), spread (Hz) and flatness (0 tonal .. 1 noise-like)."""
+    import librosa
     P = (np.abs(librosa.stft(np.asarray(x, dtype=np.float32),
                              n_fft=N_FFT, hop_length=HOP)) ** 2).mean(axis=1)
     P = P.astype(np.float64) + 1e-12
@@ -63,6 +64,7 @@ def spectral_shape(x, sr=SR):
 
 def mfcc_features(x, sr=SR):
     """40 numbers per clip: mean and std over time of 20 MFCCs."""
+    import librosa
     m = librosa.feature.mfcc(S=log_mel(x, sr), n_mfcc=N_MFCC)
     return np.concatenate([m.mean(axis=1), m.std(axis=1)])
 

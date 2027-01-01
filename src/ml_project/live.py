@@ -24,7 +24,6 @@ import numpy as np
 
 from .deploy import load_config, load_detector
 from .direction import load_array
-from .metrics import calibrate_threshold
 
 SR = 16000
 ROOT = Path(__file__).resolve().parents[2]
@@ -153,6 +152,23 @@ def from_mic(det, hop, seconds, device, on_result):
                 on_result(time.monotonic() - t0, r)
 
 
+def save_calibration(cfg, logits, path):
+    """Thresholds from drone-free sound. logits: for each rule (or the single threshold) its scores."""
+    from .metrics import calibrate_threshold
+    # With several rules, target_fa is the share of time allowed for each of them.
+    few, need = min(map(len, logits)), int(np.ceil(1 / cfg["target_fa"]))
+    if few < need:
+        sys.exit(f"only {few} scores; need at least {need} for a {cfg['target_fa']:.2%} false-alarm rate")
+    # A quiet room must not make the detector jumpier than it was shipped.
+    for z, (q, key) in zip(logits, [(r, "threshold") for r in cfg.get("rules", [])] or [(cfg, "threshold_logit")]):
+        q[key] = max(q.setdefault("shipped_" + key, q[key]), calibrate_threshold(z, cfg["target_fa"]))
+        print(f"new threshold: logit {q[key]:.3f}, saved to {path}")
+    if cfg.get("rules"):
+        cfg["threshold_logit"] = cfg["rules"][0]["threshold"]
+    cfg["calibrated_on"] = f"{few} local background scores, {dt.date.today()}"
+    Path(path).write_text(json.dumps(cfg, indent=2) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     src = ap.add_mutually_exclusive_group(required=True)
@@ -185,18 +201,7 @@ def main():
     except KeyboardInterrupt:
         pass
     if a.calibrate:
-        # With several rules, target_fa is the share of time allowed for each of them.
-        few, need = min(map(len, logits)), int(np.ceil(1 / cfg["target_fa"]))
-        if few < need:
-            sys.exit(f"only {few} scores; need at least {need} for a {cfg['target_fa']:.2%} false-alarm rate")
-        # A quiet room must not make the detector jumpier than it was shipped.
-        for z, (q, key) in zip(logits, [(r, "threshold") for r in cfg.get("rules", [])] or [(cfg, "threshold_logit")]):
-            q[key] = max(q.setdefault("shipped_" + key, q[key]), calibrate_threshold(z, cfg["target_fa"]))
-            print(f"new threshold: logit {q[key]:.3f}, saved to {a.config}")
-        if cfg.get("rules"):
-            cfg["threshold_logit"] = cfg["rules"][0]["threshold"]
-        cfg["calibrated_on"] = f"{few} local background scores, {dt.date.today()}"
-        Path(a.config).write_text(json.dumps(cfg, indent=2) + "\n")
+        save_calibration(cfg, logits, a.config)
 
 
 if __name__ == "__main__":

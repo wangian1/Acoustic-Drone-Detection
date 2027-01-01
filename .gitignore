@@ -11,3 +11,7 @@ wheels/
 
 # Datasets
 data/
+
+# The laptop program (laptop/start.py, laptop/pack.py)
+.venv-laptop/
+drone-finder.zip

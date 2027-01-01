@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone finder</title>
+<style>
+:root { --bg:#f4f5f3; --card:#fff; --ink:#16191a; --soft:#5c6566; --line:#d5d9d6; --alert:#b3261e; --ok:#20644a; --needle:#b3261e; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121516; --card:#1d2223; --ink:#f1f3f2; --soft:#a3adad; --line:#384041; --alert:#c9362c; --ok:#6fcfa5; --needle:#ff6b5e; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.4 system-ui,-apple-system,sans-serif; -webkit-text-size-adjust:100%; }
+main { max-width:460px; margin:0 auto; padding:16px 16px 32px; }
+@media (min-width:820px) { main { max-width:1040px; display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; } #dial { max-width:min(430px,calc(100vh - 230px)); } #side section:first-child { margin-top:0; } }
+#status { border-radius:14px; padding:14px 16px; background:var(--card); border:2px solid var(--line); }
+#status b { display:block; font-size:26px; line-height:1.15; }
+#status span { color:var(--soft); }
+#status.alert { background:var(--alert); border-color:var(--alert); color:#fff; }
+#status.alert span { color:#fff; }
+#status.off { border-style:dashed; border-color:var(--soft); }
+#dial { display:block; width:100%; max-width:360px; margin:14px auto 0; }
+#dial text { fill:var(--ink); font-weight:600; text-anchor:middle; dominant-baseline:central; paint-order:stroke; stroke:var(--card); stroke-width:5px; stroke-linejoin:round; }
+#dial .minor { fill:var(--soft); font-size:12px; font-weight:500; }
+#needle { transition:transform .5s ease-out; transform-origin:0 0; }
+#needle.old { opacity:.3; }
+#where { text-align:center; margin:4px 0 14px; }
+#where b { display:block; font-size:32px; line-height:1.2; font-variant-numeric:tabular-nums; }
+#bearing::first-letter { text-transform:uppercase; }
+#where span { color:var(--soft); }
+section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin-top:12px; }
+h2 { font-size:16px; margin:0 0 8px; }
+p { margin:0 0 10px; color:var(--soft); }
+button, input { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--soft); border-radius:10px; min-height:44px; padding:8px 14px; }
+button { font-weight:600; }
+button[aria-pressed=true] { background:var(--ink); color:var(--card); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid #4a90e2; outline-offset:2px; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+input { width:92px; font-size:17px; }
+a { color:inherit; }
+.mic { display:grid; grid-template-columns:32px 1fr 64px; gap:10px; align-items:center; margin:6px 0; font-variant-numeric:tabular-nums; }
+.mic i { display:block; height:12px; border-radius:6px; background:var(--line); overflow:hidden; }
+.mic i u { display:block; height:100%; background:var(--ok); transition:width .2s; }
+.mic small { text-align:right; color:var(--soft); font-size:14px; }
+ul { margin:0; padding:0; list-style:none; } li { padding:4px 0; }
+#problems:not(:empty) { border-left:4px solid var(--alert); padding-left:10px; margin-top:10px; color:var(--ink); }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<div>
+<div id="status" class="off" role="status"><b>Connecting…</b><span>Waiting for the program</span></div>
+
+<svg id="dial" viewBox="-150 -150 300 300" role="img" aria-labelledby="bearing">
+    <circle r="128" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <g id="ticks"></g>
+    <g id="box" hidden><path d="M0-146 L9-131 L-9-131Z" fill="var(--soft)"/></g>
+    <g id="needle" hidden><path d="M0-98 L22-52 L8-58 L8 30 L-8 30 L-8-58 L-22-52Z" fill="var(--needle)"/></g>
+    <g id="labels"></g>
+  <circle r="5" fill="var(--ink)"/>
+</svg>
+<div id="where"><b id="bearing">No direction yet</b><span id="note">Shown while a drone is heard</span></div>
+</div>
+
+<div id="side">
+<section>
+  <h2>Compass</h2>
+  <p id="how"></p>
+  <p id="hint" style="margin:10px 0 0" hidden></p>
+  <form id="set" class="row" style="margin-top:10px">
+    <label for="deg">Box arrow points to</label>
+    <input id="deg" type="number" inputmode="numeric" min="0" max="360" placeholder="0">
+    <button>Save</button><button type="button" id="clear">Clear</button>
+  </form>
+</section>
+
+<section>
+  <h2>Test without a drone</h2>
+  <p>Shows the direction of any sound for 5 minutes. Play music from a phone and walk around the box.</p>
+  <button id="test" aria-pressed="false">Follow any sound</button>
+</section>
+
+<section>
+  <h2>Microphones</h2>
+  <div id="mics"><p>No sound yet</p></div>
+  <div id="problems"></div>
+</section>
+
+<section>
+  <h2>Recent alerts</h2>
+  <ul id="alerts"><li>None yet</li></ul>
+</section>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const WINDS = ['N','NE','E','SE','S','SW','W','NW'];
+const SIDES = ['in front','front right','to the right','back right','behind','back left','to the left','front left'];
+const mod = a => (a % 360 + 360) % 360, eighth = a => Math.round(mod(a) / 45) % 8;
+let state = null, lastOk = 0, saved, angles = {}, busy = false;
+
+for (let a = 0; a < 360; a += 15) {
+  const l = document.createElementNS(NS, 'line'), big = a % 45 === 0;
+  l.setAttribute('y1', -127); l.setAttribute('y2', big ? -116 : -121);
+  l.setAttribute('stroke', 'var(--soft)'); l.setAttribute('stroke-width', big ? 2.5 : 1.2);
+  l.setAttribute('transform', `rotate(${a})`); $('ticks').append(l);
+}
+function rotate(el, to) {                       // the short way round
+  const was = angles[el.id] ?? 0, now = was + ((to - was) % 360 + 540) % 360 - 180;
+  angles[el.id] = now; el.style.transform = `rotate(${now}deg)`; return now;
+}
+function labels(north) {
+  const names = north ? ['N','E','S','W'] : ['FRONT','RIGHT','BACK','LEFT'], g = $('labels');
+  if (g.dataset.kind === names[0]) return;
+  g.dataset.kind = names[0]; g.replaceChildren();
+  names.forEach((n, i) => { const t = document.createElementNS(NS, 'text'), a = i * Math.PI / 2;
+      t.setAttribute('x', Math.sin(a) * (north ? 101 : i % 2 ? 90 : 103)); t.setAttribute('y', -Math.cos(a) * 103);
+      t.textContent = n; t.setAttribute('font-size', north ? 22 : 13); g.append(t); });
+}
+const ago = s => s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.round(s / 3600)} h`;
+const name = (b, h) => h == null ? SIDES[eighth(b)] : `${Math.round(mod(b + h)) % 360}° ${WINDS[eighth(b + h)]}`;
+function text(el, t) { if (el.textContent !== t) el.textContent = t; }
+
+function draw() {
+  const s = state, cut = performance.now() - lastOk > 4000, h = s ? s.heading : null;
+  let kind = '', big, small;
+  if (!s || cut) [kind, big, small] = ['off', 'Program stopped', 'Start it again on this computer'];
+  else if (!s.connected) [kind, big, small] = ['off', 'No microphone box', 'Plug it into this computer, in the port marked OTG'];
+  else if (s.age > 5) [kind, big, small] = ['off', 'No sound', 'The box is connected but has stopped sending'];
+  else if (s.alert) [kind, big, small] = ['alert', 'Drone heard', `For ${ago(s.since ?? 0)}`];
+  else [big, small] = ['No drone', s.match == null ? 'Listening…' : `Listening · ${Math.round(s.match * 100)} of 100, alert from 50`];
+  $('status').className = kind; text($('status').firstChild, big); text($('status').lastChild, small);
+  if (!s) return;
+
+  const live = kind !== 'off';
+  labels(h != null);
+  $('box').toggleAttribute('hidden', h == null);
+  if (h != null) $('box').setAttribute('transform', `rotate(${h})`);
+
+  const d = live ? s.direction : null;
+  $('needle').toggleAttribute('hidden', !d || d.age > 60);
+  if (d && d.age <= 60) {
+    rotate($('needle'), d.bearing + (h ?? 0));
+    const old = d.age > 3; $('needle').classList.toggle('old', old);
+    text($('bearing'), name(d.bearing, h));
+    text($('note'), old ? `Last heard ${ago(Math.round(d.age))} ago` : d.agreement < UNSURE ? 'Unsure: the microphones do not agree well'
+      : s.alert ? 'Direction of the loudest sound' : 'Test: any sound, not only a drone');
+  } else { text($('bearing'), 'No direction yet'); text($('note'), s.test ? 'Make a sound near the box' : 'Shown while a drone is heard'); }
+
+  text($('how'), h == null ? 'Directions count from the arrow on the box. Say which way the arrow points to get north, east, south and west.'
+    : `The box arrow points to ${Math.round(h) % 360}° ${WINDS[eighth(h)]} (small triangle). The top of the dial is north.`);
+  if (h !== saved && document.activeElement !== $('deg')) { saved = h; $('deg').value = h == null ? '' : Math.round(h) % 360; }
+  $('test').setAttribute('aria-pressed', s.test); text($('test'), s.test ? 'Stop following any sound' : 'Follow any sound');
+
+  if (s.mics && live) {
+    if ($('mics').children.length !== s.mics.length || !$('mics').querySelector('.mic'))
+      $('mics').replaceChildren(...s.mics.map(() => { const r = document.createElement('div'); r.className = 'mic'; r.innerHTML = '<b></b><i><u></u></i><small></small>'; return r; }));
+    s.mics.forEach((m, i) => { const [n, bar, v] = $('mics').children[i].children;
+      text(n, m.name); bar.firstChild.style.width = `${Math.max(0, Math.min(100, (m.level + 80) / 0.8))}%`; text(v, m.level <= -95 ? 'silent' : `${Math.round(m.level)} dB`); });
+  }
+  const p = [];
+  if (live && s.mics) {
+    for (const f of s.failed) p.push(`Microphones ${f} send nothing: check their wires.`);
+    const dead = s.mics.filter(m => m.level <= -95).map(m => m.name); if (dead.length && !s.failed.length) p.push(`${dead.join(', ')} silent: check the wires.`);
+    if (s.lost) p.push(`${s.lost} pieces of sound lost.`);
+    if (s.late > 5) p.push(`This computer is too slow: ${s.late} checks skipped.`);
+  }
+  text($('problems'), p.join(' '));
+  $('alerts').replaceChildren(...(s.alerts.length ? s.alerts : [null]).map(a => { const l = document.createElement('li');
+    l.textContent = a ? `${ago(a.ago)} ago, for ${ago(a.lasted)}` + (a.bearing == null ? '' : `, ${name(a.bearing, h)}`) : 'None yet'; return l; }));
+}
+async function ask(path, body) {
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 3000);
+  try {
+    const r = await fetch(path, body === undefined ? { signal: stop.signal } : { method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json(); if (!r.ok) throw Error(j.error); state = { ...state, ...j }; lastOk = performance.now(); return true;
+  } catch (e) { if (body !== undefined) hint('That did not work. Try again.'); return false; }
+  finally { clearTimeout(t); draw(); }
+}
+const UNSURE = 0.3;                         // on the Berne flights most larger errors were below this
+function hint(t) { $('hint').hidden = !t; text($('hint'), t || ''); }
+setInterval(async () => { if (busy) return; busy = true; try { await ask('/state'); } finally { busy = false; } }, 500);
+
+$('set').onsubmit = async e => { e.preventDefault(); const v = $('deg').value.trim(); $('deg').blur();
+  if (v === '' || !(+v >= 0 && +v <= 360)) return hint('Type a number from 0 to 359. The phone’s Compass app shows it when you point it along the box arrow.');
+  if (await ask('/heading', { heading: +v % 360 })) hint('Saved. Set it again if you move the box.'); };
+$('clear').onclick = async () => { if (await ask('/heading', { heading: null })) hint(''); };
+$('test').onclick = () => ask('/test', { on: !state?.test });
+</script>
+</body>
+</html>
